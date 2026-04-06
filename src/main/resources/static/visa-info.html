@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Visa & Embassy Hub | ImmigrationPro</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .nav-tabs .nav-link {
+        border: none;
+        color: var(--bs-secondary);
+        font-weight: 600;
+        padding: 1rem 1.5rem;
+        border-bottom: 3px solid transparent;
+        transition: all 0.3s ease;
+    }
+    .nav-tabs .nav-link:hover {
+        color: var(--primary);
+        background: rgba(79, 70, 229, 0.05);
+        border-radius: 8px 8px 0 0;
+    }
+    .nav-tabs .nav-link.active {
+        color: var(--primary);
+        border-bottom: 3px solid var(--primary);
+        background: transparent;
+    }
+    .timeline-step {
+        display: flex;
+        margin-bottom: 2rem;
+        position: relative;
+    }
+    .timeline-step::before {
+        content: '';
+        position: absolute;
+        left: 20px;
+        top: 40px;
+        bottom: -20px;
+        width: 2px;
+        background: #e2e8f0;
+        z-index: 1;
+    }
+    .timeline-step:last-child::before {
+        display: none;
+    }
+    .timeline-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--primary);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        z-index: 2;
+        flex-shrink: 0;
+    }
+    .timeline-content {
+        margin-left: 1.5rem;
+        background: #f8fafc;
+        padding: 1.5rem;
+        border-radius: 12px;
+        flex-grow: 1;
+        border: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+
+<body class="bg-light">
+
+  <div id="navbar"></div>
+
+  <main class="main-content-shifted">
+    <!-- Header Section -->
+    <header class="py-5 mt-4" style="background: linear-gradient(135deg, #1e1e2f 0%, #2a2a40 100%); color: white;">
+      <div class="container text-center fade-up">
+        <span class="badge bg-white text-dark px-3 py-2 rounded-pill fw-bold mb-3 shadow-sm">Official Intel</span>
+        <h1 class="display-5 fw-bold mb-3">Visa & Embassy Hub</h1>
+        <p class="lead text-white-50 mx-auto" style="max-width: 800px;">
+          Explore detailed end-to-end processing steps, embassy contact protocols, and VFS Global center specifics for premier global destinations.
+        </p>
+      </div>
+    </header>
+
+    <div class="container py-5 mt-n4 position-relative z-1 fade-up" style="animation-delay: 0.1s;">
+      <div class="glass-card bg-white p-4 p-md-5 border-0 shadow-lg">
+        
+        <!-- Tabs Navigation -->
+        <ul class="nav nav-tabs border-bottom mb-4 d-flex flex-nowrap overflow-auto" id="visaTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active text-nowrap" id="canada-tab" data-bs-toggle="tab" data-bs-target="#canada" type="button" role="tab">
+              <i class="bi bi-geo-alt me-2"></i> Canada
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link text-nowrap" id="usa-tab" data-bs-toggle="tab" data-bs-target="#usa" type="button" role="tab">
+              <i class="bi bi-geo-alt me-2"></i> USA
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link text-nowrap" id="uk-tab" data-bs-toggle="tab" data-bs-target="#uk" type="button" role="tab">
+              <i class="bi bi-geo-alt me-2"></i> UK
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link text-nowrap" id="aus-tab" data-bs-toggle="tab" data-bs-target="#aus" type="button" role="tab">
+              <i class="bi bi-geo-alt me-2"></i> Australia
+            </button>
+          </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="visaTabsContent">
+          
+          <!-- CANADA TAB -->
+          <div class="tab-pane fade show active" id="canada" role="tabpanel">
+              <div class="row g-5">
+                  <!-- Process Column -->
+                  <div class="col-lg-7">
+                      <h4 class="fw-bold mb-4 text-dark"><i class="bi bi-list-check text-primary me-2"></i> Standard Process (Express Entry & PR)</h4>
+                      <div class="timeline-step">
+                          <div class="timeline-icon">1</div>
+                          <div class="timeline-content">
+                              <h6 class="fw-bold">ECA & Language Assessment</h6>
+                              <p class="small text-muted mb-0">Obtain Educational Credential Assessment (ECA) through WES and clear IELTS General training with a minimum CLB 7.</p>
+                          </div>
+                      </div>
+                      <div class="timeline-step">
+                          <div class="timeline-icon">2</div>
+                          <div class="timeline-content">
+                              <h6 class="fw-bold">Express Entry Profile Creation</h6>
+                              <p class="small text-muted mb-0">Submit profile into the EE pool. Wait for periodic draws to receive an Invitation To Apply (ITA) based on CRS score.</p>
+                          </div>
+                      </div>
+                      <div class="timeline-step">
+                          <div class="timeline-icon">3</div>
+                          <div class="timeline-content">
+                              <h6 class="fw-bold">eAPR Submission</h6>
+                              <p class="small text-muted mb-0">Upload Medicals, Police Clearance Certificates (PCC), and digital forms within the 60-day deadline.</p>
+                          </div>
+                      </div>
+                      <div class="timeline-step">
+                          <div class="timeline-icon bg-success"><i class="bi bi-check-lg"></i></div>
+                          <div class="timeline-content bg-success bg-opacity-10 border-success">
+                              <h6 class="fw-bold text-success">Passport Submission (PPR)</h6>
+                              <p class="small text-success mb-0">Final stage where passports are submitted to VFS for CoPR stamping.</p>
+                          </div>
+                      </div>
+                  </div>
+
+                  <!-- Info Column -->
+                  <div class="col-lg-5">
+                      <div class="bg-light p-4 rounded-4 border mb-4">
+                          <h5 class="fw-bold mb-3"><i class="bi bi-building text-danger me-2"></i> High Commission / Embassy</h5>
+                          <ul class="list-unstyled small text-muted mb-0 line-height-lg">
+                              <li class="mb-2"><strong class="text-dark">Authority:</strong> IRCC (Immigration, Refugees and Citizenship Canada)</li>
+                              <li class="mb-2"><strong class="text-dark">Jurisdiction:</strong> Handles permanent residency and temporary visas.</li>
+                              <li><strong class="text-dark">Direct Portal:</strong> <a href="https://www.canada.ca/" target="_blank">canada.ca</a></li>
+                          </ul>
+                      </div>
+
+                      <div class="bg-primary bg-opacity-10 p-4 rounded-4 border border-primary border-opacity-25">
+                          <h5 class="fw-bold mb-3"><i class="bi bi-geo-fill text-primary me-2"></i> VFS Global Logistics</h5>
+                          <ul class="list-unstyled small text-muted mb-0">
+                              <li class="mb-2"><strong class="text-dark">Role:</strong> Biometric Enrollment & Passport Transmission.</li>
+                              <li class="mb-2"><strong class="text-dark">Locations:</strong> New Delhi, Mumbai, London, Dubai, etc.</li>
+                              <li class="mb-2"><strong class="text-dark">Premium Services:</strong> Premium Lounge available (priority counter).</li>
+                              <li><strong class="text-dark">Tracking:</strong> Syncs directly with our <a href="vfs-tracking.html">Tracking Unit</a>.</li>
+                          </ul>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+          <!-- USA TAB -->
+          <div class="tab-pane fade" id="usa" role="tabpanel">
+              <div class="row g-5">
+                  <div class="col-lg-7">
+                      <h4 class="fw-bold mb-4 text-dark"><i class="bi bi-list-check text-primary me-2"></i> Standard Process (H1B / B1/B2)</h4>
+                      <div class="timeline-step">
+                          <div class="timeline-icon">1</div>
+                          <div class="timeline-content">
+                              <h6 class="fw-bold">DS-160 Form Submission</h6>
+                              <p class="small text-muted mb-0">Complete the comprehensive online non-immigrant visa application and retain the barcode confirmation.</p>
+                          </div>
+                      </div>
+                      <div class="timeline-step">
+                          <div class="timeline-icon">2</div>
+                          <div class="timeline-content">
+                              <h6 class="fw-bold">Fee Payment & Scheduling</h6>
+                              <p class="small text-muted mb-0">Create CGI profile, pay MRV fee, and schedule two appointments (OFC & Consular Interview).</p>
+                          </div>
+                      </div>
+                      <div class="timeline-step">
+                          <div class="timeline-icon">3</div>
+                          <div class="timeline-content">
+                              <h6 class="fw-bold">OFC Appointment (Biometrics)</h6>
+                              <p class="small text-muted mb-0">Visit VAC for digital facial photograph and ten-digit fingerprint scans.</p>
+                          </div>
+                      </div>
+                      <div class="timeline-step">
+                          <div class="timeline-icon bg-success"><i class="bi bi-check-lg"></i></div>
+                          <div class="timeline-content bg-success bg-opacity-10 border-success">
+                              <h6 class="fw-bold text-success">Consular Interview</h6>
+                              <p class="small text-success mb-0">In-person interview at the Embassy/Consulate. Instant approval decision given by the officer.</p>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="col-lg-5">
+                      <div class="bg-light p-4 rounded-4 border mb-4">
+                          <h5 class="fw-bold mb-3"><i class="bi bi-building text-primary me-2"></i> US Embassy & Consulates</h5>
+                          <ul class="list-unstyled small text-muted mb-0 line-height-lg">
+                              <li class="mb-2"><strong class="text-dark">Authority:</strong> Department of State & USCIS</li>
+                              <li class="mb-2"><strong class="text-dark">Note:</strong> Strict security protocols. No electronics allowed inside.</li>
+                              <li><strong class="text-dark">CEAC Tracker:</strong> Available online for post-interview status check.</li>
+                          </ul>
+                      </div>
+                      <div class="bg-primary bg-opacity-10 p-4 rounded-4 border border-primary border-opacity-25">
+                          <h5 class="fw-bold mb-3"><i class="bi bi-geo-fill text-primary me-2"></i> VAC (Visa Application Center)</h5>
+                          <ul class="list-unstyled small text-muted mb-0">
+                              <li class="mb-2"><strong class="text-dark">Role:</strong> Managed by CGI Federal/VFS depending on region.</li>
+                              <li class="mb-2"><strong class="text-dark">Passport Delivery:</strong> Premium doorstep delivery available via BlueDart/Aramex.</li>
+                              <li><strong class="text-dark">Dropbox:</strong> Interview Waiver eligible applicants submit directly to VAC.</li>
+                          </ul>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+          <!-- UK TAB -->
+          <div class="tab-pane fade" id="uk" role="tabpanel">
+              <div class="row g-5">
+                  <div class="col-lg-7">
+                      <h4 class="fw-bold mb-4 text-dark"><i class="bi bi-list-check text-primary me-2"></i> UK Visa Process</h4>
+                      <div class="timeline-step">
+                          <div class="timeline-icon">1</div>
+                          <div class="timeline-content">
+                              <h6 class="fw-bold">Online Application (gov.uk)</h6>
+                              <p class="small text-muted mb-0">Fill forms, pay visa fee, and Immigration Health Surcharge (IHS) upfront.</p>
+                          </div>
+                      </div>
+                      <div class="timeline-step">
+                          <div class="timeline-icon">2</div>
+                          <div class="timeline-content">
+                              <h6 class="fw-bold">VFS Global Redirection</h6>
+                              <p class="small text-muted mb-0">Book biometric appointment and instantly upload supporting documents to VFS portal.</p>
+                          </div>
+                      </div>
+                      <div class="timeline-step">
+                          <div class="timeline-icon">3</div>
+                          <div class="timeline-content">
+                              <h6 class="fw-bold">Biometrics Enrollment</h6>
+                              <p class="small text-muted mb-0">Visit VFS Global for biometrics validation. Usually no interview for standard tourist/work visas.</p>
+                          </div>
+                      </div>
+                      <div class="timeline-step">
+                          <div class="timeline-icon bg-success"><i class="bi bi-check-lg"></i></div>
+                          <div class="timeline-content bg-success bg-opacity-10 border-success">
+                              <h6 class="fw-bold text-success">Decision & BRP</h6>
+                              <p class="small text-success mb-0">Passport dispatched. Collect Biometric Residence Permit (BRP) within 10 days of arriving in the UK.</p>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="col-lg-5">
+                      <div class="bg-light p-4 rounded-4 border mb-4">
+                          <h5 class="fw-bold mb-3"><i class="bi bi-building text-indigo me-2"></i> UK Visas and Immigration (UKVI)</h5>
+                          <ul class="list-unstyled small text-muted mb-0 line-height-lg">
+                              <li class="mb-2"><strong class="text-dark">Authority:</strong> Home Office</li>
+                              <li class="mb-2"><strong class="text-dark">Processing:</strong> Standard (15 days), Priority (5 days), Super Priority (24 hours).</li>
+                              <li><strong class="text-dark">Contact:</strong> Paid email/telephone service applies for external queries.</li>
+                          </ul>
+                      </div>
+                      <div class="bg-primary bg-opacity-10 p-4 rounded-4 border border-primary border-opacity-25">
+                          <h5 class="fw-bold mb-3"><i class="bi bi-geo-fill text-primary me-2"></i> VFS Global Services</h5>
+                          <ul class="list-unstyled small text-muted mb-0">
+                              <li class="mb-2"><strong class="text-dark">Document Scanning:</strong> "Keep My Passport" option available for a fee.</li>
+                              <li class="mb-2"><strong class="text-dark">Premium Upgrades:</strong> Prime Time appointments and Form Filling assistance.</li>
+                          </ul>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+          <!-- AUSTRALIA TAB -->
+          <div class="tab-pane fade" id="aus" role="tabpanel">
+              <div class="row g-5">
+                  <div class="col-lg-12">
+                       <p class="text-dark mb-4">Australia operates a highly digitalized, point-based system (SkillSelect) for skilled immigrants. The entire process—from EOI to Grant—is tracked online via ImmiAccount. Document verification is strictly automated, and biometric collection is managed exclusively through VFS Global.</p>
+                       <div class="alert alert-warning border border-warning"><i class="bi bi-exclamation-triangle-fill me-2"></i> Biometrics are required within 14 days of application submission. Ensure appointments are secured proactively.</div>
+                  </div>
+              </div>
+          </div>
+
+        </div> <!-- End Tab Content -->
+
+      </div>
+    </div>
+
+    <footer class="text-center py-5 border-top bg-white bg-opacity-50 mt-5">
+      <div class="container text-muted small">
+        © 2026 ImmigrationPro Intelligence Desk | Enterprise Dashboard System
+      </div>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/i18n.js"></script>
+
+  <script>
+    // Load Navbar
+    fetch("navbar.html?v=" + new Date().getTime())
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById("navbar").innerHTML = html;
+        if(typeof setupNavbarUI === 'function') setupNavbarUI();
+      });
+  </script>
+
+</body>
+</html>

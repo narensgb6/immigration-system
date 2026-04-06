@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Dashboard | ImmigrationPro</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <style>
+    :root {
+      --premium-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+      --glass-bg: rgba(255, 255, 255, 0.7);
+      --glass-border: rgba(255, 255, 255, 0.2);
+    }
+
+    body {
+      background: #f8fafc;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .dashboard-hero {
+      background: var(--premium-gradient);
+      border-radius: 24px;
+      padding: 3rem;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+    }
+
+    .dashboard-hero::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: -10%;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+    }
+
+    .info-card {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem;
+      border: 1px solid #e2e8f0;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      height: 100%;
+    }
+
+    .info-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .status-badge {
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .bg-indigo-light { background: #eef2ff; color: #4f46e5; }
+    .bg-purple-light { background: #f5f3ff; color: #7c3aed; }
+    .bg-emerald-light { background: #ecfdf5; color: #059669; }
+    .bg-amber-light { background: #fffbeb; color: #d97706; }
+
+    .progress-radial {
+      width: 120px;
+      height: 120px;
+      position: relative;
+    }
+
+    .timeline-summary {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline-summary::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #e2e8f0;
+    }
+
+    .timeline-point {
+      position: relative;
+      padding-bottom: 2rem;
+    }
+
+    .timeline-point::after {
+      content: '';
+      position: absolute;
+      left: -2.1rem;
+      top: 0.25rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #6366f1;
+      border: 3px solid white;
+      box-shadow: 0 0 0 3px #eef2ff;
+    }
+
+    .fade-up {
+      animation: fadeUp 0.6s ease-out forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="navbar"></div>
+
+  <main class="main-content-shifted">
+    <div class="container py-5 mt-4">
+      
+      <!-- Hero Section -->
+      <div class="dashboard-hero mb-5 fade-up">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <h1 class="display-4 fw-bold mb-3">Your Immigration Insight</h1>
+            <p class="lead mb-0 opacity-75">All your profile intelligence and application data in one unified dashboard.</p>
+          </div>
+          <div class="col-lg-4 text-center text-lg-end mt-4 mt-lg-0">
+             <div class="d-inline-block bg-white bg-opacity-20 p-4 rounded-4 backdrop-blur">
+                <div class="small fw-bold text-uppercase opacity-75 mb-1">Global Standing</div>
+                <div class="h3 fw-bold mb-0">Elite Applicant</div>
+             </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-5">
+        <!-- Profile Card -->
+        <div class="col-lg-4 fade-up" style="animation-delay: 0.1s;">
+          <div class="info-card">
+            <div class="stat-icon bg-indigo-light">
+              <i class="bi bi-person-badge"></i>
+            </div>
+            <h5 class="fw-bold mb-1" id="dashName">Loading...</h5>
+            <p class="text-muted small mb-4" id="dashEmail">--</p>
+            <div class="d-flex flex-column gap-3">
+              <div class="d-flex justify-content-between">
+                <span class="text-muted">Client ID:</span>
+                <span class="fw-bold" id="dashId">#--</span>
+              </div>
+              <div class="d-flex justify-content-between">
+                <span class="text-muted">Account Status:</span>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3">Active</span>
+              </div>
+              <div class="d-flex justify-content-between">
+                <span class="text-muted">Registration:</span>
+                <span class="fw-bold" id="dashCreated">--</span>
+              </div>
+            </div>
+            <hr class="my-4 opacity-50">
+            <a href="profile.html" class="btn btn-outline-primary w-100 rounded-pill">Manage Profile</a>
+          </div>
+        </div>
+
+        <!-- Eligibility Overview -->
+        <div class="col-lg-4 fade-up" style="animation-delay: 0.2s;">
+          <div class="info-card">
+            <div class="stat-icon bg-purple-light">
+              <i class="bi bi-cpu"></i>
+            </div>
+            <h5 class="fw-bold mb-3">Eligibility Intelligence</h5>
+            <div id="eligibilitySummary">
+              <div class="text-center py-4">
+                <div class="spinner-border text-primary" role="status"></div>
+              </div>
+            </div>
+            <div id="eligibilityResults" class="d-none">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="text-muted">Assessed Goal:</span>
+                <span class="fw-bold" id="goalCountry">--</span>
+              </div>
+              <div class="progress mb-4" style="height: 10px; border-radius: 5px;">
+                <div id="eligibilityProgress" class="progress-bar bg-purple" style="width: 0%"></div>
+              </div>
+              <p class="small text-muted mb-0" id="eligibilityRemark">Your latest scan is currently being processed by the AI engine.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visa Case Tracking -->
+        <div class="col-lg-4 fade-up" style="animation-delay: 0.3s;">
+          <div class="info-card">
+            <div class="stat-icon bg-emerald-light">
+              <i class="bi bi-compass"></i>
+            </div>
+            <h5 class="fw-bold mb-3">Live Case Tracking</h5>
+            <div id="visaStatusSummary" class="text-center py-4">
+               <i class="bi bi-search fs-1 opacity-25 d-block mb-3"></i>
+               <p class="text-muted small">No active visa cases detected for your profile.</p>
+               <a href="visa-info.html" class="btn btn-sm btn-premium rounded-pill px-4">Start Application</a>
+            </div>
+            <div id="visaStatusActive" class="d-none">
+                <div class="text-center mb-4">
+                    <div class="h3 fw-black text-emerald mb-1" id="activeStage">--</div>
+                    <span class="badge bg-emerald-light rounded-pill px-3 py-2">Current Milestone</span>
+                </div>
+                <div class="d-grid gap-2">
+                    <a href="client-portal.html" class="btn btn-emerald w-100 rounded-pill text-white">View Full Journey</a>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 fade-up" style="animation-delay: 0.4s;">
+        <!-- Document Insight -->
+        <div class="col-lg-8">
+          <div class="info-card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h5 class="fw-bold m-0"><i class="bi bi-shield-check text-indigo me-2"></i>Critical Document Status</h5>
+              <a href="upload.html" class="btn btn-sm btn-light rounded-pill px-3">Open Vault</a>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle border-0">
+                <thead class="bg-light">
+                  <tr>
+                    <th class="border-0 small text-muted text-uppercase">Verification</th>
+                    <th class="border-0 small text-muted text-uppercase">AI Compliance</th>
+                  </tr>
+                </thead>
+                <tbody id="dashDocTable">
+                  <tr>
+                    <td colspan="4" class="text-center py-5">
+                      <div class="spinner-border text-primary spinner-border-sm me-2"></div>
+                      Scanning archives...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistics & Milestones -->
+        <div class="col-lg-4">
+          <div class="info-card bg-dark text-white shadow-lg overflow-hidden position-relative">
+            <div class="position-absolute top-0 end-0 p-3 opacity-10">
+                <i class="bi bi-graph-up-arrow" style="font-size: 8rem;"></i>
+            </div>
+            <h5 class="fw-bold mb-4 position-relative">System Logs</h5>
+            <div class="timeline-summary position-relative">
+                <div class="timeline-point">
+                    <div class="fw-bold fs-5">Account Created</div>
+                    <p class="small text-white-50 mb-0" id="logCreatedDate">--</p>
+                </div>
+                <div class="timeline-point" id="logEligibility">
+                    <div class="fw-bold fs-5">Eligibility Scanned</div>
+                    <p class="small text-white-50 mb-0" id="logEligibilityDate">Pending initial scan</p>
+                </div>
+                <div class="timeline-point mb-0" id="logDocuments">
+                    <div class="fw-bold fs-5">Document Integrity</div>
+                    <p class="small text-white-50 mb-0" id="logDocStatus">0 Files Analyzed</p>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 border-top bg-white bg-opacity-50 mt-5">
+        <div class="container text-muted small">© 2026 ImmigrationPro Intelligence Systems. All Rights Reserved.</div>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/client-dashboard.js"></script>
+  <script>
+    fetch("navbar.html?v=" + new Date().getTime())
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById("navbar").innerHTML = html;
+        setupNavbarUI();
+      });
+  </script>
+</body>
+</html>

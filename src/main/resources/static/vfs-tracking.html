@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>VFS Tracking Unit | ImmigrationPro</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+<div id="navbar"></div>
+
+<main class="main-content-shifted">
+    <div class="container py-5 mt-4">
+      <div class="text-center mb-5 fade-up">
+        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-bold mb-3 shadow-sm">Global Satellite Tracking</span>
+        <h1 class="fw-black mb-1">Mission Progress Center</h1>
+        <p class="text-muted mx-auto" style="max-width: 700px;">
+          Synchronizing real-time telemetry from VFS Global, TLScontact, and direct government adjudication servers.
+        </p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="glass-card p-5 mb-5 shadow-lg border-primary border-top border-4 fade-up" style="animation-delay: 0.1s;">
+            <div class="row align-items-center">
+              <div class="col-md-7 border-end border-light">
+                <div class="d-flex align-items-center mb-4">
+                  <div class="bg-primary text-white p-3 rounded-4 me-3 shadow-sm"><i class="bi bi-fingerprint fs-3"></i></div>
+                  <div>
+                    <h5 class="fw-black mb-0">Identity Signature</h5>
+                    <p class="small text-muted mb-0" id="clientUserEmail">AUTHENTICATING...</p>
+                  </div>
+                </div>
+                <div class="row g-3">
+                  <div class="col-6">
+                    <div class="small fw-bold text-muted text-uppercase mb-1">Status Class</div>
+                    <div class="fw-bold" id="currentRoleBadge">--</div>
+                  </div>
+                  <div class="col-6">
+                    <div class="small fw-bold text-muted text-uppercase mb-1">System Join</div>
+                    <div class="fw-bold" id="joinDateText">--</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-5 ps-md-5 py-4 py-md-0 text-center">
+                <div class="d-inline-block p-4 rounded-circle bg-light mb-3">
+                  <i class="bi bi-shield-lock-fill text-indigo fs-1"></i>
+                </div>
+                <h4 class="fw-black mb-1" id="overallStatusText">SEARCHING...</h4>
+                <p class="small text-muted">SECURE CONNECTION ESTABLISHED</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card bg-white p-5 border-0 shadow-sm mb-5 fade-up" style="animation-delay: 0.2s;">
+              <div class="text-center mb-5">
+                  <span class="badge bg-indigo-100 text-indigo-700 px-3 py-2 rounded-pill fw-bold mb-3">Manual Search Unit</span>
+                  <h3 class="fw-bold">VFS Tracking Unit</h3>
+                  <p class="text-muted">Monitor your biometric appointments and government processing milestones in real-time by email.</p>
+              </div>
+
+              <div class="p-4 bg-light rounded-4 border mb-5">
+                  <div class="row g-3 align-items-end">
+                      <div class="col-md-9">
+                          <label class="form-label fw-bold small text-uppercase opacity-50">Legal Reference E-mail</label>
+                          <input type="text" class="form-control bg-white border-0 py-3 rounded-pill px-4 shadow-sm" id="trackingRef" placeholder="Ex: IPS-client@example.com">
+                      </div>
+                      <div class="col-md-3">
+                          <button class="btn btn-premium w-100 py-3 rounded-pill" onclick="trackApplication()">
+                              <i class="bi bi-search me-1"></i> Locate
+                          </button>
+                      </div>
+                  </div>
+              </div>
+
+              <div id="trackingContent" class="d-none">
+                  <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+                      <h5 class="fw-bold mb-0">Milestone Timeline</h5>
+                      <span class="text-success small fw-bold"><i class="bi bi-broadcast me-1"></i> Live Tracking: ACTIVE</span>
+                  </div>
+
+                  <div class="position-relative ms-4 border-start border-2 ps-4" style="border-color: #e2e8f0 !important;" id="vfsTimeline">
+                      <!-- JS populated -->
+                  </div>
+
+                  <div class="mt-5 p-4 glass-card bg-indigo-50 border-0" style="background: rgba(99, 102, 241, 0.05);">
+                      <div class="row align-items-center">
+                          <div class="col-auto">
+                              <i class="bi bi-shield-check display-6 text-primary"></i>
+                          </div>
+                          <div class="col">
+                              <h6 class="fw-bold mb-1">Standard Compliance Verified</h6>
+                              <p class="small text-muted mb-0">Your application follows all regulatory protocols for the currently selected stream.</p>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+
+              <div id="noMatch" class="d-none text-center p-5 text-muted">
+                  <i class="bi bi-radar display-4 mb-3 opacity-25"></i>
+                  <h5>No Correlation Found</h5>
+                  <p class="small">Enter a valid reference number / email to sync with the tracking unit.</p>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="text-center py-4 border-top bg-white bg-opacity-50 mt-5">
+        <div class="container text-muted small">© 2026 ImmigrationPro. All Rights Reserved.</div>
+    </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/auth-guard.js"></script>
+
+<script>
+  // Load Navbar
+  fetch("navbar.html?v=" + new Date().getTime())
+    .then(r => r.text())
+    .then(html => {
+        document.getElementById("navbar").innerHTML = html;
+        setupNavbarUI();
+    });
+
+  // Init auth info
+  document.addEventListener('DOMContentLoaded', () => {
+    const user = JSON.parse(localStorage.getItem('loggedInUser') || '{}');
+    if (user.email) {
+      document.getElementById('clientUserEmail').innerText = user.email;
+      document.getElementById('currentRoleBadge').innerText = user.role;
+      // Use user.id for joining date if it exists, otherwise use a placeholder
+      if (user.id) {
+        document.getElementById('joinDateText').innerText = new Date(user.id).toLocaleDateString();
+      } else {
+        document.getElementById('joinDateText').innerText = 'MAR 2026';
+      }
+      document.getElementById('overallStatusText').innerText = user.role === 'ADMIN' ? 'SYSTEM SUPERVISOR' : 'CLIENT NODE ACTIVE';
+      
+      // Auto track if client
+      if (user.role === 'CLIENT') {
+        document.getElementById('trackingRef').value = user.email;
+        trackApplication();
+      }
+    }
+  });
+
+  async function trackApplication() {
+    const refInput = document.getElementById('trackingRef');
+    const ref = refInput.value.trim();
+    const content = document.getElementById('trackingContent');
+    const noMatch = document.getElementById('noMatch');
+
+    if (!ref) return;
+
+    const cleanRef = ref.replace('IPS-', '');
+
+    try {
+        const res = await fetch(`/api/visa/by-email?email=${encodeURIComponent(cleanRef)}`);
+        if (!res.ok) throw new Error("Not Found");
+        
+        const visaCase = await res.json();
+        
+        // Fetch history
+        const hRes = await fetch(`/api/visa/${visaCase.id}/history`);
+        const history = await hRes.json();
+        
+        noMatch.classList.add('d-none');
+        content.classList.remove('d-none');
+        
+        // Render Milestones
+        const milestones = {
+            "Applied": { step: 1, label: "Application Dispatched", desc: "File transmitted to core server." },
+            "Documents Submitted": { step: 2, label: "Document Verification", desc: "Specialist review in progress." },
+            "Documents Verified": { step: 3, label: "Compliance Secured", desc: "Regulatory standards verified." },
+            "Interview Scheduled": { step: 4, label: "VFS Biometrics", desc: "Scheduled at authorized center." },
+            "Approved": { step: 5, label: "Final Adjudication", desc: "Decision granted by authority." },
+            "Rejected": { step: 6, label: "Case Refused", desc: "Regulatory standards not met." }
+        };
+
+        const milestoneContainer = document.getElementById('vfsTimeline');
+        milestoneContainer.innerHTML = history.map((h, idx) => {
+            const m = milestones[h.stage] || { step: "?", label: h.stage, desc: "Processing milestone reached." };
+            const isLatest = idx === history.length - 1;
+            return `
+                <div class="${isLatest ? 'mb-0' : 'mb-5'} position-relative">
+                    <div class="position-absolute start-0 translate-middle rounded-circle ${isLatest ? 'bg-primary pulse-animation' : 'bg-success'} shadow" style="width: 16px; height: 16px; left: -25px !important; top: 12px; z-index: 2;"></div>
+                    <div class="small fw-bold text-uppercase ${isLatest ? 'text-primary' : 'text-success'}" style="font-size: 0.65rem; letter-spacing: 1px;">Step ${m.step} ${isLatest ? '— Current' : ''}</div>
+                    <h6 class="fw-bold mb-1">${m.label}</h6>
+                    <p class="small text-muted mb-1">${m.desc}</p>
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                         <span class="badge bg-indigo-50 text-indigo-700 border border-indigo-100 rounded-pill" style="font-size: 0.6rem;">
+                            <i class="bi bi-person-badge me-1"></i> Actioned by: ${h.updatedBy || "System Core"}
+                         </span>
+                         <span class="text-muted smaller"><i class="bi bi-clock me-1"></i>${new Date(h.changedAt).toLocaleString()}</span>
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+    } catch (e) {
+        console.error("Tracking Error:", e);
+        content.classList.add('d-none');
+        noMatch.classList.remove('d-none');
+    }
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>ImmigrationPro | Unified Immigration Services</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .process-timeline {
+      position: relative;
+      padding-left: 30px;
+    }
+
+    .process-timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--primary), var(--indigo));
+    }
+
+    .process-step {
+      position: relative;
+      margin-bottom: 25px;
+    }
+
+    .process-step::before {
+      content: attr(data-step);
+      position: absolute;
+      left: -30px;
+      top: 0;
+      width: 20px;
+      height: 20px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .gov-portal-card {
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .gov-portal-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.15);
+    }
+
+    .gov-portal-card .external-link {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .gov-portal-card:hover .external-link {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="navbar"></div>
+
+  <main class="main-content-shifted">
+    <!-- Hero Excellence Section -->
+    <header class="py-5 mt-4">
+      <div class="container text-center">
+        <div class="fade-up">
+          <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-bold mb-3 shadow-sm">Trusted
+            by Thousands</span>
+          <h1 class="display-4 fw-bold mb-3 text-gradient" data-i18n="hero.title">Your Global Journey,<br>Simplified.</h1>
+          <p class="lead text-muted mx-auto mb-5" style="max-width: 700px;" data-i18n="hero.subtitle">
+            Navigate your immigration journey with confidence. Expert guidance, comprehensive resources, and direct access
+            to official government portals.
+          </p>
+          <div class="d-flex justify-content-center gap-3">
+            <a href="register.html" class="btn btn-premium px-5 py-3 fs-5"><span data-i18n="btn.start">Get Started</span> <i
+                class="bi bi-arrow-right ms-2"></i></a>
+            <a href="portal.html" class="btn btn-outline-premium px-5 py-3 fs-5">Portal Access</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Intelligence News Ticker -->
+    <div class="bg-primary bg-opacity-5 border-y py-3 mb-5 overflow-hidden position-relative"
+      style="white-space: nowrap;">
+      <div class="d-inline-block px-4 fw-bold text-primary border-end me-4">LIVE INTEL:</div>
+      <div class="d-inline-block" style="animation: scrollTicker 30s linear infinite;">
+        <span class="mx-4"><i class="bi bi-dot me-1"></i> UKSkilled Worker: New salary thresholds effective MAR
+          2026.</span>
+        <span class="mx-4"><i class="bi bi-dot me-1"></i> Canada: Express Entry draw volume predicted to increase by
+          15%.</span>
+        <span class="mx-4"><i class="bi bi-dot me-1"></i> USA: H1-B Cap reached for current fiscal cycle.</span>
+        <span class="mx-4"><i class="bi bi-dot me-1"></i> EU: New Schengen digitalization protocols approved for
+          2027.</span>
+        <span class="mx-4"><i class="bi bi-dot me-1"></i> Australia: Regional sponsorship points adjusted for tech
+          sector.</span>
+      </div>
+    </div>
+
+    <style>
+      @keyframes scrollTicker {
+        0% {
+          transform: translateX(100%);
+        }
+
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+    </style>
+
+    <!-- Operational Modules -->
+    <div class="container mb-5 pb-5">
+      <div class="row g-4 mb-5">
+        <div class="col-md-4 fade-up" style="animation-delay: 0.1s;">
+          <div class="glass-card p-5 h-100">
+            <div class="stat-icon bg-success text-white mb-4 shadow">
+              <i class="bi bi-person-check-fill fs-2"></i>
+            </div>
+            <h3 class="fw-bold mb-3">Client Registration</h3>
+            <p class="text-muted mb-4">Establish your secure profile in our global immigration database. Encrypted and
+              standard-compliant.</p>
+            <a href="register.html" class="btn btn-outline-premium w-100 py-3">Register Now</a>
+          </div>
+        </div>
+        <div class="col-md-4 fade-up" style="animation-delay: 0.2s;">
+          <div class="glass-card p-5 h-100">
+            <div class="stat-icon bg-primary text-white mb-4 shadow">
+              <i class="bi bi-cpu-fill fs-2"></i>
+            </div>
+            <h3 class="fw-bold mb-3">Eligibility Intelligence</h3>
+            <p class="text-muted mb-4">Utilize our advanced AI engine to cross-reference your profile against 140+ global
+              programs.</p>
+            <a href="eligibility.html" class="btn btn-premium w-100 py-3">Check Eligibility</a>
+          </div>
+        </div>
+        <div class="col-md-4 fade-up" style="animation-delay: 0.3s;">
+          <div class="glass-card p-5 h-100">
+            <div class="stat-icon bg-indigo text-white mb-4 shadow" style="background: #6366f1;">
+              <i class="bi bi-compass-fill fs-2"></i>
+            </div>
+            <h3 class="fw-bold mb-3">Strategic Tracking</h3>
+            <p class="text-muted mb-4">Real-time status updates and predictive milestone tracking for your active
+              government files.</p>
+            <a href="vfs-tracking.html" class="btn btn-outline-premium w-100 py-3">Track Progress</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Immigration Process Section -->
+      <section class="py-5 mb-5" style="background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);">
+        <div class="container">
+          <div class="text-center mb-5 fade-up">
+            <span
+              class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-bold mb-3 shadow-sm">Step-by-Step
+              Guide</span>
+            <h2 class="fw-bold mb-3">Immigration Process Overview</h2>
+            <p class="text-muted mx-auto" style="max-width: 700px;">
+              Follow our comprehensive guide to navigate your immigration journey smoothly. Each step is designed to
+              ensure accuracy and compliance.
+            </p>
+          </div>
+
+          <div class="row g-4">
+            <!-- Process Steps -->
+            <div class="col-lg-6 fade-up" style="animation-delay: 0.1s;">
+              <div class="glass-card p-4 h-100">
+                <h4 class="fw-bold mb-4"><i class="bi bi-map-fill text-primary me-2"></i>Application Process</h4>
+                <div class="process-timeline">
+                  <div class="process-step" data-step="1">
+                    <h6 class="fw-bold">Eligibility Assessment</h6>
+                    <p class="text-muted small mb-0">Evaluate your profile against various immigration programs based on
+                      education, work experience, language skills, and other factors.</p>
+                  </div>
+                  <div class="process-step" data-step="2">
+                    <h6 class="fw-bold">Document Preparation</h6>
+                    <p class="text-muted small mb-0">Gather and organize required documents including passport,
+                      educational certificates, work experience letters, and language test results.</p>
+                  </div>
+                  <div class="process-step" data-step="3">
+                    <h6 class="fw-bold">Application Submission</h6>
+                    <p class="text-muted small mb-0">Complete and submit your application through the appropriate
+                      government portal with all supporting documents.</p>
+                  </div>
+                  <div class="process-step" data-step="4">
+                    <h6 class="fw-bold">Biometrics & Interview</h6>
+                    <p class="text-muted small mb-0">Attend biometric appointment and interview at the designated visa
+                      application center (VFS Global, TLScontact, etc.).</p>
+                  </div>
+                  <div class="process-step" data-step="5">
+                    <h6 class="fw-bold">Medical Examination</h6>
+                    <p class="text-muted small mb-0">Complete mandatory medical examination from approved panel
+                      physicians.</p>
+                  </div>
+                  <div class="process-step" data-step="6">
+                    <h6 class="fw-bold">Decision & Visa Grant</h6>
+                    <p class="text-muted small mb-0">Receive decision on your application. Upon approval, collect your
+                      visa and travel documents.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Government Portals -->
+            <div class="col-lg-6 fade-up" style="animation-delay: 0.2s;">
+              <div class="glass-card p-4 h-100">
+                <h4 class="fw-bold mb-4"><i class="bi bi-building me-2 text-indigo"></i>Official Government Portals</h4>
+                <p class="text-muted small mb-4">Access official immigration websites for each country. Click to visit the
+                  authentic government portals.</p>
+
+                <div class="row g-3">
+                  <!-- Canada -->
+                  <div class="col-12">
+                    <a href="https://www.canada.ca/immigration" target="_blank"
+                      class="gov-portal-card text-decoration-none p-3 rounded-3 bg-white border d-flex align-items-center">
+                      <div class="bg-danger bg-opacity-10 rounded-3 p-2 me-3">
+                        <i class="bi bi-flag-fill text-danger fs-5"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-0 text-dark">Canada Immigration</h6>
+                        <small class="text-muted">Express Entry, PR, Study & Work Permits</small>
+                      </div>
+                      <i class="bi bi-box-arrow-up-right external-link text-primary fs-5"></i>
+                    </a>
+                  </div>
+
+                  <!-- USA -->
+                  <div class="col-12">
+                    <a href="https://www.uscis.gov" target="_blank"
+                      class="gov-portal-card text-decoration-none p-3 rounded-3 bg-white border d-flex align-items-center">
+                      <div class="bg-primary bg-opacity-10 rounded-3 p-2 me-3">
+                        <i class="bi bi-flag-fill text-primary fs-5"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-0 text-dark">USCIS</h6>
+                        <small class="text-muted">H1B, Green Card, Citizenship</small>
+                      </div>
+                      <i class="bi bi-box-arrow-up-right external-link text-primary fs-5"></i>
+                    </a>
+                  </div>
+
+                  <!-- UK -->
+                  <div class="col-12">
+                    <a href="https://www.gov.uk/browse/visas-immigration" target="_blank"
+                      class="gov-portal-card text-decoration-none p-3 rounded-3 bg-white border d-flex align-items-center">
+                      <div class="bg-info bg-opacity-10 rounded-3 p-2 me-3">
+                        <i class="bi bi-flag-fill text-info fs-5"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-0 text-dark">UK Visas & Immigration</h6>
+                        <small class="text-muted">Skilled Worker, Student, Family Visas</small>
+                      </div>
+                      <i class="bi bi-box-arrow-up-right external-link text-primary fs-5"></i>
+                    </a>
+                  </div>
+
+                  <!-- Australia -->
+                  <div class="col-12">
+                    <a href="https://www.homeaffairs.gov.au" target="_blank"
+                      class="gov-portal-card text-decoration-none p-3 rounded-3 bg-white border d-flex align-items-center">
+                      <div class="bg-success bg-opacity-10 rounded-3 p-2 me-3">
+                        <i class="bi bi-flag-fill text-success fs-5"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-0 text-dark">Australia Home Affairs</h6>
+                        <small class="text-muted">Subclass 189/190, Student, Work Visas</small>
+                      </div>
+                      <i class="bi bi-box-arrow-up-right external-link text-primary fs-5"></i>
+                    </a>
+                  </div>
+
+                  <!-- Schengen -->
+                  <div class="col-12">
+                    <a href="https://home-affairs.ec.europa.eu/index_en" target="_blank"
+                      class="gov-portal-card text-decoration-none p-3 rounded-3 bg-white border d-flex align-items-center">
+                      <div class="bg-warning bg-opacity-10 rounded-3 p-2 me-3">
+                        <i class="bi bi-flag-fill text-warning fs-5"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-0 text-dark">Schengen Visa</h6>
+                        <small class="text-muted">EU Schengen Area, Tourist & Business</small>
+                      </div>
+                      <i class="bi bi-box-arrow-up-right external-link text-primary fs-5"></i>
+                    </a>
+                  </div>
+
+                  <!-- Japan -->
+                  <div class="col-12">
+                    <a href="https://www.mofa.go.jp/j_info/visit/visa/index.html" target="_blank"
+                      class="gov-portal-card text-decoration-none p-3 rounded-3 bg-white border d-flex align-items-center">
+                      <div class="bg-danger bg-opacity-10 rounded-3 p-2 me-3">
+                        <i class="bi bi-flag-fill text-danger fs-5"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-0 text-dark">Japan Visa (MOFA)</h6>
+                        <small class="text-muted">Work, Study, E-Visa</small>
+                      </div>
+                      <i class="bi bi-box-arrow-up-right external-link text-primary fs-5"></i>
+                    </a>
+                  </div>
+
+                  <!-- New Zealand -->
+                  <div class="col-12">
+                    <a href="https://www.immigration.govt.nz" target="_blank"
+                      class="gov-portal-card text-decoration-none p-3 rounded-3 bg-white border d-flex align-items-center">
+                      <div class="bg-dark bg-opacity-10 rounded-3 p-2 me-3">
+                        <i class="bi bi-flag-fill text-dark fs-5"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-0 text-dark">New Zealand Immigration</h6>
+                        <small class="text-muted">Skilled Migrant, Working Holiday</small>
+                      </div>
+                      <i class="bi bi-box-arrow-up-right external-link text-primary fs-5"></i>
+                    </a>
+                  </div>
+
+                  <!-- UAE -->
+                  <div class="col-12">
+                    <a href="https://u.ae/en/information-and-services/visa-and-emirates-id" target="_blank"
+                      class="gov-portal-card text-decoration-none p-3 rounded-3 bg-white border d-flex align-items-center">
+                      <div class="bg-info bg-opacity-25 rounded-3 p-2 me-3">
+                        <i class="bi bi-flag-fill text-info fs-5"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-0 text-dark">UAE ICP Portal</h6>
+                        <small class="text-muted">Golden Visa, Green Visa, Tourist</small>
+                      </div>
+                      <i class="bi bi-box-arrow-up-right external-link text-primary fs-5"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="row align-items-center py-5 fade-up" style="animation-delay: 0.4s;">
+        <div class="col-lg-6">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop"
+            class="img-fluid rounded-5 shadow-lg mb-4" alt="Global Connectivity">
+        </div>
+        <div class="col-lg-6 ps-lg-5">
+          <span class="badge bg-indigo-100 text-indigo-700 px-3 py-2 rounded-pill fw-bold mb-3">Advanced Ecosystem</span>
+          <h2 class="fw-bold mb-4">The Official Government Hub</h2>
+          <p class="text-muted mb-4">
+            Access direct application forms authorized for simulation. Our platform replicates the official government
+            environment to ensure your final submission is flawlessly executed.
+          </p>
+          <ul class="list-unstyled mb-5">
+            <li class="mb-3 d-flex align-items-center"><i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+              <span>Direct-to-Authority Integration Protocols</span>
+            </li>
+            <li class="mb-3 d-flex align-items-center"><i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+              <span>Zero-Correction Threshold Form Validation</span>
+            </li>
+            <li class="mb-3 d-flex align-items-center"><i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+              <span>Digital Seal & Representative Attestation</span>
+            </li>
+          </ul>
+          <a href="forms.html" class="btn btn-premium py-3 px-5">Enter Government Hub</a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="text-center py-5 border-top bg-white bg-opacity-50">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-4 text-center text-md-start">
+            <span class="fw-bold fs-4"><i class="bi bi-globe2 text-primary me-2"></i> ImmigrationPro</span>
+          </div>
+          <div class="col-md-4 text-center text-muted small mt-3 mt-md-0">
+            © 2026 ImmigrationPro. All Rights Reserved.
+          </div>
+          <div class="col-md-4 text-center text-md-end mt-3 mt-md-0">
+            <a href="https://www.canada.ca/immigration" target="_blank" class="text-muted me-2"
+              title="Canada Immigration"><i class="bi bi-flag-fill"></i></a>
+            <a href="https://www.uscis.gov" target="_blank" class="text-muted me-2" title="USCIS"><i
+                class="bi bi-globe-americas"></i></a>
+            <a href="https://www.gov.uk/browse/visas-immigration" target="_blank" class="text-muted me-2"
+              title="UK Visas"><i class="bi bi-globe"></i></a>
+            <a href="https://www.homeaffairs.gov.au" target="_blank" class="text-muted me-2" title="Australia Immigration"><i
+                class="bi bi-globe-central-south-asia"></i></a>
+            <a href="https://home-affairs.ec.europa.eu/index_en" target="_blank" class="text-muted me-2"
+              title="Schengen Visa"><i class="bi bi-geo-alt-fill"></i></a>
+            <a href="https://www.mofa.go.jp/j_info/visit/visa/index.html" target="_blank" class="text-muted me-2" title="Japan Visa"><i
+                class="bi bi-circle-fill text-danger"></i></a>
+             <a href="https://www.immigration.govt.nz" target="_blank" class="text-muted me-2" title="New Zealand Immigration"><i
+                class="bi bi-map-fill"></i></a>
+             <a href="https://u.ae/en/information-and-services/visa-and-emirates-id" target="_blank" class="text-muted" title="UAE ICP Portal"><i
+                class="bi bi-building"></i></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/i18n.js"></script>
+
+  <script>
+    // Load Navbar
+    fetch("navbar.html?v=" + new Date().getTime())
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById("navbar").innerHTML = html;
+        setupNavbarUI();
+      });
+  </script>
+
+</body>
+
+</html>

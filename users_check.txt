@@ -1,0 +1,11 @@
+id	email	name	password	role	active	created_at	updated_at
+1	test@gmail.com	Narendira	1234	CLIENT	\0	NULL	NULL
+2	harishsgb9790@gmail.com	harish	12345	CLIENT	\0	NULL	NULL
+3	harishsgb9790@gmail.com	NULL	12345	CLIENT	\0	NULL	NULL
+5	harishsgb9790@gmail.com	harish kumar	root1234	CLIENT	\0	NULL	NULL
+6	monisha@gmail.com	monisha	1234	CLIENT	\0	NULL	NULL
+7	admin@gmail.com	Admin User	$2a$10$YrBVAXJVy/qqlvOgqhkAT.9v8Hzz1zoixndik8ejB1bgo3YY4VOA2	ADMIN		2026-02-01 11:02:59.314272	2026-02-01 11:02:59.314272
+8	bala@gmail.com	bala	$2a$10$unDJ2zcc3hvTAV3s.QTQIeGUuq3RjTTKTcnC4fpgOvLmk.KIua0PW	CLIENT		2026-02-01 15:03:07.125164	2026-02-01 15:03:07.125164
+9	narendirakumarsgb6803@gmail.com	Narendira	$2a$10$sikesbCDxEZyaadtDi9AYeptE6I/jtga14zh7A4M4XFXwFCnNk592	ADMIN		2026-02-01 15:26:52.984092	2026-02-01 15:26:52.984092
+10	b@gmail.com	bala	$2a$10$ZL8oDJQr2XYrIOUCd7zRde0oGpVJYIJIlxtdv5xPc1WXHqK3fmEjK	CLIENT		2026-02-01 22:31:50.072830	2026-02-01 22:31:50.072830
+11	durai123@gmail.com	durai	$2a$10$l1S1BYsVWNFzsfgfryVUYedZDntQcn3CV5dzVRmRtOH9i/js6CfJO	CLIENT		2026-02-05 15:21:33.656968	2026-02-05 15:21:33.656968

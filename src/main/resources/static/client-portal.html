@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Portal | ImmigrationPro</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .status-card {
+      border-radius: 20px;
+      border: none;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      background: white;
+    }
+    .timeline-item {
+      padding-left: 40px;
+      border-left: 3px solid #e5e7eb;
+      position: relative;
+      padding-bottom: 35px;
+      transition: all 0.3s ease;
+    }
+    .timeline-item:last-child {
+      border-left: none;
+      padding-bottom: 0;
+    }
+    .timeline-item.done {
+      border-left-color: #4f46e5;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -11px;
+      top: 0;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      border: 3px solid #e5e7eb;
+      z-index: 1;
+      transition: all 0.3s ease;
+    }
+    .timeline-item.done::before {
+      background: #4f46e5;
+      border-color: #4f46e5;
+    }
+    .timeline-item.active::before {
+      background: #4f46e5;
+      border-color: white;
+      box-shadow: 0 0 0 6px rgba(79, 70, 229, 0.2);
+      animation: glow 2s infinite;
+    }
+    @keyframes glow {
+      0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4); }
+      70% { box-shadow: 0 0 0 15px rgba(79, 70, 229, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+    }
+    .timeline-step-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+      display: block;
+    }
+    .text-done { color: #4f46e5 !important; }
+    .text-active { color: #4f46e5 !important; font-weight: 800; }
+    .ai-advisor-card {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      color: white;
+      border-radius: 20px;
+    }
+    .financial-card {
+      background: #0f172a;
+      color: #94a3b8;
+      border-radius: 20px;
+    }
+    .financial-card .text-white { color: white !important; }
+    .hover-glow:hover {
+      box-shadow: 0 0 20px rgba(79, 70, 229, 0.3);
+      transform: translateY(-5px);
+    }
+  </style>
+</head>
+<body class="bg-light">
+
+  <div id="navbar"></div>
+
+  <main class="main-content-shifted">
+    <!-- ADMIN ONLY: Email Status Lookup -->
+    <div id="adminLookupBanner" class="d-none" style="background:linear-gradient(90deg,#4f46e5,#7c3aed);padding:16px 0;">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <span class="text-white fw-bold"><i class="bi bi-shield-lock me-2"></i>Admin Status Lookup</span>
+          <div class="input-group" style="max-width:340px;">
+            <input id="adminEmailLookup" type="email" class="form-control rounded-start-pill border-0"
+                   placeholder="Enter client email..." autocomplete="off">
+            <button class="btn btn-light rounded-end-pill px-4 fw-bold" onclick="lookupClientStatus()">
+              <i class="bi bi-search me-1"></i> Look Up
+            </button>
+          </div>
+          <span id="lookupStatusBadge" class="badge bg-white text-primary d-none px-3 py-2"></span>
+          <button class="btn btn-sm btn-outline-light rounded-pill ms-auto" onclick="resetToSelf()">
+            <i class="bi bi-person me-1"></i> My Status
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container py-5 mt-4">
+      <div class="row mb-5 fade-up">
+        <div class="col-lg-8">
+          <h1 class="fw-black display-5 mb-2">Welcome Back, <span class="text-gradient" id="portalGreeting">Applicant</span></h1>
+          <p class="text-muted lead" id="portalSubtitle">Track your global mobility progress in real-time.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Current Status -->
+        <div class="col-lg-4 fade-up" style="animation-delay: 0.1s;">
+          <div class="status-card p-4 h-100 border-top border-primary border-4">
+            <h5 class="fw-bold mb-4">Application Intelligence</h5>
+            <div class="text-center py-4">
+              <div class="position-relative d-inline-block">
+                <svg width="120" height="120" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="54" fill="none" stroke="#e5e7eb" stroke-width="8" />
+                  <circle id="statusProgressCircle" cx="60" cy="60" r="54" fill="none" stroke="#4f46e5" stroke-width="8" 
+                          stroke-dasharray="339.292" stroke-dashoffset="339.292" stroke-linecap="round" 
+                          style="transition: stroke-dashoffset 1s ease-out; transform: rotate(-90deg); transform-origin: 50% 50%;" />
+                </svg>
+                <div class="position-absolute top-50 start-50 translate-middle text-center" style="width: 100%;">
+                  <h3 id="statusPercent" class="fw-black mb-0">0%</h3>
+                </div>
+              </div>
+              <h4 id="statusText" class="mt-4 fw-bold">Connecting...</h4>
+              <span id="statusStageBadge" class="badge bg-indigo-100 text-indigo-700 px-3 py-2 rounded-pill">Initializing Agent</span>
+            </div>
+            <hr class="my-4 opacity-10">
+            <div id="paymentAction" class="d-grid gap-2 d-none">
+              <a href="payment.html" class="btn btn-premium py-3">
+                <i class="bi bi-credit-card me-2"></i> Proceed to Payment
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Tracking -->
+        <div class="col-lg-8 fade-up" style="animation-delay: 0.2s;">
+          <div class="status-card p-4 h-100">
+            <h5 class="fw-bold mb-4">Case Journey</h5>
+            <div class="px-3" id="timelineContainer">
+               <!-- Dynamic Timeline Items -->
+               <div class="text-center py-5 text-muted">
+                  <div class="spinner-border spinner-border-sm me-2"></div>
+                  Mapping journey milestones...
+               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Documents & Roadmap Section -->
+      <div class="row mt-4 g-4 fade-up" style="animation-delay: 0.25s;">
+        <div class="col-lg-8">
+          <div class="status-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h5 class="fw-bold mb-0">My Document Vault</h5>
+              <span class="badge bg-light text-dark border"><i class="bi bi-clock-history me-1"></i> Real-time Sync</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle">
+                <thead>
+                  <tr>
+                    <th class="small text-muted text-uppercase fw-bold">Document Type</th>
+                    <th class="small text-muted text-uppercase fw-bold">AI Compliance</th>
+                    <th class="small text-muted text-uppercase fw-bold">Verification Status</th>
+                    <th class="small text-muted text-uppercase fw-bold">System Log</th>
+                  </tr>
+                </thead>
+                <tbody id="myDocumentsBody">
+                  <tr>
+                    <td colspan="4" class="text-center py-4 text-muted">Synchronizing with secure node...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Document Roadmap Checklist -->
+        <div class="col-lg-4">
+          <div class="status-card p-4 h-100 border-start border-primary border-4">
+            <h5 class="fw-bold mb-4">Document Roadmap</h5>
+            <div id="documentRoadmap">
+              <div class="d-flex align-items-center mb-4">
+                <div class="bg-success text-white rounded-circle p-2 me-3"><i class="bi bi-check-lg"></i></div>
+                <div>
+                  <h6 class="fw-bold mb-0">Step 1: Bio Data</h6>
+                  <p class="small text-muted mb-0">Passport & ID verified.</p>
+                </div>
+              </div>
+              <div class="d-flex align-items-center mb-4">
+                <div id="roadmapStep2Icon" class="bg-light text-muted rounded-circle p-2 me-3"><i class="bi bi-dash"></i></div>
+                <div>
+                  <h6 class="fw-bold mb-0">Step 2: Financials</h6>
+                  <p class="small text-muted mb-0">Proof of funds audit.</p>
+                </div>
+              </div>
+              <div class="d-flex align-items-center">
+                <div id="roadmapStep3Icon" class="bg-light text-muted rounded-circle p-2 me-3"><i class="bi bi-dash"></i></div>
+                <div>
+                  <h6 class="fw-bold mb-0">Step 3: Background</h6>
+                  <p class="small text-muted mb-0">Education & Work history.</p>
+                </div>
+              </div>
+            </div>
+            <hr class="my-4">
+            <div class="small bg-primary bg-opacity-10 p-3 rounded-3">
+              <i class="bi bi-info-circle me-2 text-primary"></i> 
+              Completing all steps above auto-triggers **Compliance Secured** status.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Command Center: Financials & AI Advisor -->
+      <div class="row g-4 mt-2 fade-up" style="animation-delay: 0.3s;">
+        <!-- Financial Tracker -->
+        <div class="col-lg-4">
+          <div class="financial-card p-4 h-100 shadow-lg">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h6 class="text-uppercase fw-bold small m-0">Financial Portfolio</h6>
+              <i class="bi bi-wallet2 text-indigo-400"></i>
+            </div>
+            <div class="mb-4">
+              <div class="small text-muted">Total Processing Fee</div>
+              <h2 class="fw-black text-white">$1,250.00</h2>
+            </div>
+            <div class="d-flex justify-content-between small mb-2 text-white">
+              <span>Payment Status</span>
+              <span id="paymentStatusBadge" class="badge bg-warning text-dark">PENDING</span>
+            </div>
+            <div class="progress bg-secondary bg-opacity-25" style="height: 6px;">
+              <div id="paymentProgressBar" class="progress-bar bg-primary" style="width: 0%"></div>
+            </div>
+            <p class="smaller text-muted mt-3 mb-0">Invoice IPS-9928 Generated.</p>
+          </div>
+        </div>
+
+        <!-- AI Advisor Panel -->
+        <div class="col-lg-8">
+          <div class="ai-advisor-card p-4 h-100 shadow-lg position-relative overflow-hidden">
+            <div class="position-absolute d-none d-md-block" style="top: -20px; right: -20px; opacity: 0.1;">
+              <i class="bi bi-robot" style="font-size: 15rem;"></i>
+            </div>
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div class="bg-white bg-opacity-20 p-2 rounded-circle">
+                <i class="bi bi-stars"></i>
+              </div>
+              <h5 class="fw-bold m-0 text-white">AI Strategy Advisor</h5>
+            </div>
+            <div id="aiAdvisorContent">
+              <p class="lead fw-medium mb-4">Analyzing your case history for strategic recommendations...</p>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-light btn-sm fw-bold px-3 rounded-pill" onclick="aiAssistant.toggle()">
+                <i class="bi bi-chat-dots me-1"></i> Ask AI
+              </button>
+              <button id="vfsQuickLink" class="btn btn-white bg-opacity-20 text-white border-white border-opacity-25 btn-sm px-3 rounded-pill d-none">
+                <i class="bi bi-geo-alt me-1"></i> Check VFS Branch
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strategic Services & Quick Links -->
+      <div class="row mt-4 g-4 fade-up" style="animation-delay: 0.35s;">
+        <div class="col-md-4">
+          <a href="portal.html" class="status-card p-4 d-flex align-items-center text-decoration-none text-dark hover-glow transition">
+            <div class="bg-primary bg-opacity-10 p-3 rounded-4 me-4">
+              <i class="bi bi-file-earmark-arrow-up fs-3 text-primary"></i>
+            </div>
+            <div>
+              <h6 class="fw-bold mb-1">Upload Pipeline</h6>
+              <p class="small text-muted mb-0">Inject more evidence into your case file.</p>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4">
+          <a href="payment.html" class="status-card p-4 d-flex align-items-center text-decoration-none text-dark hover-glow transition">
+            <div class="bg-indigo-100 p-3 rounded-4 me-4">
+              <i class="bi bi-credit-card fs-3 text-indigo-700"></i>
+            </div>
+            <div>
+              <h6 class="fw-bold mb-1">Payment Gateway</h6>
+              <p class="small text-muted mb-0">Settle dues via secure legal ledger.</p>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4">
+          <div class="status-card p-4 d-flex align-items-center hover-glow transition cursor-pointer" onclick="bookConsultation()">
+            <div class="bg-success bg-opacity-10 p-3 rounded-4 me-4">
+              <i class="bi bi-headset fs-3 text-success"></i>
+            </div>
+            <div>
+              <h6 class="fw-bold mb-1">Expert Session</h6>
+              <p class="small text-muted mb-0">Book a strategy deep-dive with a pro.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming Appointments + Payment Status -->
+      <div class="row mt-4 g-4 fade-up" style="animation-delay: 0.4s;">
+        <!-- Upcoming Appointments -->
+        <div class="col-lg-6">
+          <div class="status-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0"><i class="bi bi-calendar-check text-primary me-2"></i>Upcoming Appointments</h5>
+              <a href="appointments.html" class="btn btn-sm btn-outline-primary rounded-pill">View All</a>
+            </div>
+            <div id="clientAppointmentsList">
+              <div class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm me-2"></div> Loading...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Status -->
+        <div class="col-lg-6">
+          <div class="status-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0"><i class="bi bi-credit-card text-success me-2"></i>Payment Status</h5>
+              <a href="payment.html" class="btn btn-sm btn-outline-success rounded-pill">Payment Portal</a>
+            </div>
+            <div id="clientPaymentStatus">
+              <div class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm me-2"></div> Checking...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat with Admin -->
+      <div class="row mt-4 fade-up" style="animation-delay: 0.45s;">
+        <div class="col-12">
+          <div class="status-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0"><i class="bi bi-chat-left-dots text-info me-2"></i>Message Your Case Officer</h5>
+              <span class="badge bg-info bg-opacity-15 text-info border border-info border-opacity-25 px-3 py-2" id="chatUnreadBadge" style="display:none;">
+                <i class="bi bi-envelope-fill me-1"></i> <span id="chatUnreadCount">0</span> New
+              </span>
+            </div>
+            <div id="chatMessagesArea" class="border rounded-4 p-3 mb-3 bg-light overflow-auto" style="height: 280px;">
+              <div class="text-center text-muted py-4 small">Loading conversation...</div>
+            </div>
+            <div class="input-group">
+              <input type="text" id="chatInput" class="form-control rounded-start-pill border-end-0" placeholder="Type your message to the admin..." style="border-radius: 100px 0 0 100px !important;" onkeydown="if(event.key==='Enter') sendChatMessage()">
+              <button class="btn btn-primary rounded-end-pill px-4" onclick="sendChatMessage()">
+                <i class="bi bi-send-fill"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="text-center py-4 border-top bg-white bg-opacity-50 mt-5">
+        <div class="container text-muted small">© 2026 ImmigrationPro. All Rights Reserved.</div>
+    </footer>
+  </main>
+
+  <div class="modal fade" id="consultationModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-body p-5">
+          <div class="text-center mb-4">
+            <div class="bg-success bg-opacity-10 p-3 rounded-circle d-inline-block mb-3">
+              <i class="bi bi-headset fs-2 text-success"></i>
+            </div>
+            <h4 class="fw-black">Book Expert Session</h4>
+            <p class="text-muted small">Connect with a certified immigration strategist for a 30-minute deep dive into your application.</p>
+          </div>
+          <div class="mb-3">
+            <label class="small fw-bold text-muted text-uppercase mb-2">Subject Area</label>
+            <select class="form-select border-0 bg-light p-3 rounded-3">
+              <option>General Eligibility Breakdown</option>
+              <option>Document Refinement (AI Audit Results)</option>
+              <option>VFS Interview Simulation</option>
+              <option>Pre-Departure Briefing</option>
+            </select>
+          </div>
+          <div class="mb-4">
+            <label class="small fw-bold text-muted text-uppercase mb-2">Priority Slot</label>
+            <div class="d-flex gap-2 overflow-auto pb-2">
+              <button class="btn btn-outline-secondary btn-sm px-3 rounded-pill text-nowrap">TOMORROW 10:30 AM</button>
+              <button class="btn btn-outline-secondary btn-sm px-3 rounded-pill text-nowrap">WED 02:00 PM</button>
+              <button class="btn btn-outline-secondary btn-sm px-3 rounded-pill text-nowrap">THU 09:00 AM</button>
+            </div>
+          </div>
+          <button class="btn btn-premium w-100 py-3 rounded-pill shadow-sm" onclick="confirmBooking()">CONFIRM BOOKING</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/locations.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/notifications.js"></script>
+
+  <script>
+    fetch("navbar.html?v=" + new Date().getTime())
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById("navbar").innerHTML = html;
+        setupNavbarUI();
+      });
+
+    const consultationModal = new bootstrap.Modal(document.getElementById('consultationModal'));
+    function bookConsultation() {
+      consultationModal.show();
+    }
+    function confirmBooking() {
+      consultationModal.hide();
+      if(window.notificationSystem) {
+        window.notificationSystem.showToast("CONSULTATION", "Session booked! Check your email for the meeting link.");
+      }
+    }
+  </script>
+  <script src="js/client-portal.js"></script>
+</body>
+</html>

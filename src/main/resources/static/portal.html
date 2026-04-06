@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Immigration Portal | ImmigrationPro</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Complete immigration application portal — eligibility, bio-data, program selection, documents, fees, VFS, and final submission." />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ── Progress Bar ─────────────────────────────── */
+        .portal-progress-wrapper {
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+        .portal-steps {
+            display: flex;
+            align-items: flex-start;
+            min-width: 700px;
+            position: relative;
+        }
+        .portal-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            height: 2px;
+            background: #e5e7eb;
+            z-index: 0;
+        }
+        .portal-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .step-node {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            border: 2px solid #e5e7eb;
+            background: #f8fafc;
+            color: #94a3b8;
+            transition: all 0.35s ease;
+        }
+        .step-node.active {
+            background: #4f46e5;
+            color: white;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 6px rgba(79,70,229,0.15);
+        }
+        .step-node.done {
+            background: #4f46e5;
+            color: white;
+            border-color: #4f46e5;
+        }
+        .step-node.done::after {
+            content: '✓';
+            font-size: 0.8rem;
+        }
+        .step-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #94a3b8;
+            transition: color 0.3s;
+        }
+        .step-label.active, .step-label.done { color: #4f46e5; }
+
+        /* ── Form Step Cards ──────────────────────────── */
+        .step-panel { display: none; }
+        .step-panel.active { display: block; }
+        .step-title {
+            font-weight: 800;
+            font-size: 1.3rem;
+            margin-bottom: 0.25rem;
+        }
+        .step-sub {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        .form-control, .form-select {
+            border-radius: 12px !important;
+            background: #f8fafc !important;
+            border: 1.5px solid #e2e8f0 !important;
+            padding: 0.75rem 1rem;
+            transition: all 0.2s;
+        }
+        .form-control:focus, .form-select:focus {
+            background: white !important;
+            border-color: #4f46e5 !important;
+        }
+        .form-label { font-weight: 600; font-size: 0.85rem; color: #374151; }
+
+        /* ── Eligibility Score Bar ────────────────────── */
+        .crs-bar-wrap { height: 12px; background: #e5e7eb; border-radius: 100px; overflow: hidden; }
+        .crs-bar { height: 100%; border-radius: 100px; transition: width 0.8s ease; background: linear-gradient(90deg, #4f46e5, #7c3aed); }
+
+        /* ── Checklist ────────────────────────────────── */
+        .doc-checklist-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 14px;
+            margin-bottom: 10px;
+            transition: all 0.2s;
+        }
+        .doc-checklist-item.uploaded {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+        .doc-checklist-item .doc-icon {
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        /* ── Fee Table ────────────────────────────────── */
+        .fee-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .fee-row:last-child { border: none; }
+        .fee-total { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; border-radius: 14px; }
+
+        /* ── Final Review Summary ─────────────────────── */
+        .review-chip {
+            display: flex;
+            flex-direction: column;
+            padding: 12px 16px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        .review-chip .rc-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: #94a3b8; }
+        .review-chip .rc-val { font-weight: 700; color: #1e293b; }
+
+        /* ── Navigation Buttons ───────────────────────── */
+        .portal-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #f1f5f9; }
+        .btn-back { background: transparent; border: 2px solid #e5e7eb; color: #64748b; border-radius: 12px; padding: 0.65rem 1.5rem; font-weight: 700; }
+        .btn-back:hover { border-color: #4f46e5; color: #4f46e5; }
+        .btn-next { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; border: none; border-radius: 12px; padding: 0.65rem 2rem; font-weight: 700; }
+        .btn-next:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        /* ── Signature ────────────────────────────────── */
+        #signaturePad { height: 120px; cursor: crosshair; border-radius: 14px; border: 1.5px solid #e5e7eb; background: #f8fafc; position: relative; }
+        #sigCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 14px; }
+
+        /* ── VFS Appointment Card ─────────────────────── */
+        .vfs-card {
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .vfs-card:hover, .vfs-card.selected {
+            border-color: #4f46e5;
+            background: rgba(79,70,229,0.04);
+        }
+        .vfs-card.selected .vfs-radio { background: #4f46e5; border-color: #4f46e5; }
+        .vfs-radio {
+            width: 20px; height: 20px; border-radius: 50%;
+            border: 2px solid #e5e7eb;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <div id="navbar"></div>
+
+    <main class="main-content-shifted">
+        <div class="container py-5 mt-4" style="max-width: 860px;">
+
+            <!-- Header -->
+            <div class="glass-card bg-white p-5 border-0 shadow-lg fade-up">
+                <div class="row align-items-center mb-4">
+                    <div class="col-md-7">
+                        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-bold mb-3">
+                            <i class="bi bi-globe2 me-1"></i> Full Immigration Workflow
+                        </span>
+                        <h1 class="fw-bold mb-1">Immigration Portal</h1>
+                        <p class="text-muted mb-0 small">Complete your application step by step — eligibility, documents, payment, VFS, and submission.</p>
+                    </div>
+                    <div class="col-md-5 text-md-end mt-3 mt-md-0">
+                        <div class="p-3 bg-light rounded-4 border d-inline-block text-start">
+                            <div class="small text-muted">System Status</div>
+                            <span class="fw-bold text-success"><i class="bi bi-cpu-fill me-1"></i> Core Integrity: Nominal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══ PROGRESS BAR ══ -->
+                <div class="portal-progress-wrapper mb-5">
+                    <div class="portal-steps">
+                        <div class="portal-step">
+                            <div class="step-node active" id="node1">1</div>
+                            <div class="step-label active" id="lbl1">Eligibility</div>
+                        </div>
+                        <div class="portal-step">
+                            <div class="step-node" id="node2">2</div>
+                            <div class="step-label" id="lbl2">Bio-Data</div>
+                        </div>
+                        <div class="portal-step">
+                            <div class="step-node" id="node3">3</div>
+                            <div class="step-label" id="lbl3">Program</div>
+                        </div>
+                        <div class="portal-step">
+                            <div class="step-node" id="node4">4</div>
+                            <div class="step-label" id="lbl4">Documents</div>
+                        </div>
+                        <div class="portal-step">
+                            <div class="step-node" id="node5">5</div>
+                            <div class="step-label" id="lbl5">Fees</div>
+                        </div>
+                        <div class="portal-step">
+                            <div class="step-node" id="node6">6</div>
+                            <div class="step-label" id="lbl6">VFS / Biometrics</div>
+                        </div>
+                        <div class="portal-step">
+                            <div class="step-node" id="node7">7</div>
+                            <div class="step-label" id="lbl7">Submit</div>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="portalForm" novalidate>
+
+                    <!-- ══════════════ STEP 1: ELIGIBILITY ══════════════ -->
+                    <div id="step1" class="step-panel active">
+                        <div class="step-title">Step 1: Eligibility Assessment</div>
+                        <div class="step-sub">Answer a few quick questions to estimate your eligibility score (CRS Points).</div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Age</label>
+                                <select class="form-select" id="el_age" onchange="calcCRS()">
+                                    <option value="">— Select —</option>
+                                    <option value="35">Under 18</option>
+                                    <option value="110">18–35 years</option>
+                                    <option value="95">36–40 years</option>
+                                    <option value="75">41–45 years</option>
+                                    <option value="50">46+ years</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Highest Education Level</label>
+                                <select class="form-select" id="el_edu" onchange="calcCRS()">
+                                    <option value="">— Select —</option>
+                                    <option value="50">High School</option>
+                                    <option value="80">Bachelor's Degree</option>
+                                    <option value="115">Master's Degree</option>
+                                    <option value="135">PhD / Doctorate</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Work Experience (years)</label>
+                                <select class="form-select" id="el_exp" onchange="calcCRS()">
+                                    <option value="">— Select —</option>
+                                    <option value="0">No experience</option>
+                                    <option value="40">1–2 years</option>
+                                    <option value="53">3–4 years</option>
+                                    <option value="64">5+ years</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">English / Language Proficiency</label>
+                                <select class="form-select" id="el_lang" onchange="calcCRS()">
+                                    <option value="">— Select —</option>
+                                    <option value="0">Basic</option>
+                                    <option value="73">Intermediate (IELTS 6.0)</option>
+                                    <option value="100">Advanced (IELTS 7.0+)</option>
+                                    <option value="136">Expert (IELTS 8.5+)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Marital Status</label>
+                                <select class="form-select" id="el_marital" onchange="calcCRS()">
+                                    <option value="">— Select —</option>
+                                    <option value="0">Married / Common Law</option>
+                                    <option value="20">Single</option>
+                                    <option value="10">Divorced / Separated</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Job Offer from Destination Country?</label>
+                                <select class="form-select" id="el_offer" onchange="calcCRS()">
+                                    <option value="">— Select —</option>
+                                    <option value="0">No</option>
+                                    <option value="50">Yes — Non-managerial</option>
+                                    <option value="200">Yes — Senior / NOC 00</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- CRS Score Display -->
+                        <div id="crsResult" class="d-none p-4 rounded-4 border mb-3" style="background: #fafcff;">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="fw-bold">Estimated CRS Score</div>
+                                <div class="fw-black text-primary fs-4" id="crsScore">0</div>
+                            </div>
+                            <div class="crs-bar-wrap">
+                                <div class="crs-bar" id="crsBar" style="width:0%"></div>
+                            </div>
+                            <div id="crsNote" class="small text-muted mt-2"></div>
+                        </div>
+
+                        <div class="portal-nav">
+                            <div></div>
+                            <button type="button" class="btn-next btn" onclick="goStep(2)">
+                                Continue to Bio-Data <i class="bi bi-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ══════════════ STEP 2: BIO-DATA ══════════════ -->
+                    <div id="step2" class="step-panel">
+                        <div class="step-title">Step 2: Principal Applicant Information</div>
+                        <div class="step-sub">Enter your personal and passport details exactly as they appear in your travel document.</div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Legal Name</label>
+                                <input type="text" class="form-control" id="fullName" placeholder="As per passport" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Date of Birth</label>
+                                <input type="date" class="form-control" id="dob" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Nationality / Country of Birth</label>
+                                <select class="form-select" id="nationality">
+                                    <option value="">— Select Nationality —</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Gender</label>
+                                <select class="form-select" id="gender">
+                                    <option value="">— Select —</option>
+                                    <option>Male</option>
+                                    <option>Female</option>
+                                    <option>Non-binary / Other</option>
+                                    <option>Prefer not to say</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Passport Number</label>
+                                <input type="text" class="form-control" id="passportNum" placeholder="Z1234567" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Passport Expiry Date</label>
+                                <input type="date" class="form-control" id="passportExpiry" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="+91 99999 00000">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="applicantEmail" placeholder="you@example.com">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Current Residential Address</label>
+                                <textarea class="form-control" id="address" rows="2" placeholder="Street, City, Postcode, Country"></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Marital Status</label>
+                                <select class="form-select" id="marital">
+                                    <option>Single</option>
+                                    <option>Married / Common Law</option>
+                                    <option>Divorced / Separated</option>
+                                    <option>Widowed</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Number of Dependants</label>
+                                <input type="number" class="form-control" id="dependants" min="0" max="20" value="0">
+                            </div>
+                        </div>
+
+                        <div class="portal-nav">
+                            <button type="button" class="btn-back btn" onclick="goStep(1)">
+                                <i class="bi bi-arrow-left me-1"></i> Back
+                            </button>
+                            <button type="button" class="btn-next btn" onclick="goStep(3)">
+                                Continue to Program <i class="bi bi-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ══════════════ STEP 3: PROGRAM ══════════════ -->
+                    <div id="step3" class="step-panel">
+                        <div class="step-title">Step 3: Immigration Program & Destination</div>
+                        <div class="step-sub">Select your target country, visa category, and preferred immigration stream.</div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Target Destination Country</label>
+                                <select class="form-select" id="targetCountry" onchange="onCountryChange(this.value)">
+                                    <option value="">— Select Destination —</option>
+                                </select>
+                                <div class="mt-2" id="govPortalWrap" style="display:none;">
+                                    <a href="#" id="govPortalLink" target="_blank" class="small text-decoration-none text-primary">
+                                        <i class="bi bi-box-arrow-up-right me-1"></i> Visit Official Government Portal
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Visa / Immigration Stream</label>
+                                <select class="form-select" id="visaStream"></select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Purpose of Immigration</label>
+                                <select class="form-select" id="purpose">
+                                    <option>Work & Career</option>
+                                    <option>Study / Research</option>
+                                    <option>Family Reunification</option>
+                                    <option>Business / Investment</option>
+                                    <option>Permanent Residency</option>
+                                    <option>Refugee / Asylum</option>
+                                    <option>Tourism / Visitor</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Intended Stay Duration</label>
+                                <select class="form-select" id="stayDuration">
+                                    <option>Less than 6 months</option>
+                                    <option>6–12 months</option>
+                                    <option>1–3 years</option>
+                                    <option>3–5 years</option>
+                                    <option>Permanent</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <div class="p-4 rounded-4 border border-primary border-opacity-25 bg-primary bg-opacity-5">
+                                    <div class="d-flex gap-3 align-items-start">
+                                        <i class="bi bi-robot text-primary fs-4 mt-1"></i>
+                                        <div>
+                                            <div class="fw-bold text-primary mb-1">AI Intelligence Insight</div>
+                                            <div id="aiProgramTip" class="small text-muted">Select a country above to receive a personalized AI recommendation for your profile.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="portal-nav">
+                            <button type="button" class="btn-back btn" onclick="goStep(2)">
+                                <i class="bi bi-arrow-left me-1"></i> Back
+                            </button>
+                            <button type="button" class="btn-next btn" onclick="goStep(4)">
+                                Continue to Documents <i class="bi bi-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ══════════════ STEP 4: DOCUMENTS ══════════════ -->
+                    <div id="step4" class="step-panel">
+                        <div class="step-title">Step 4: Document Upload Checklist</div>
+                        <div class="step-sub">Upload all required supporting documents. Accepted formats: PDF, JPG, PNG (max 10MB each).</div>
+
+                        <div id="docChecklist">
+                            <!-- Identity Documents -->
+                            <div class="small fw-black text-uppercase text-muted mb-2 mt-3" style="letter-spacing:1px;">Identity</div>
+                            <div class="doc-checklist-item" id="doc_passport">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="doc-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-passport"></i></div>
+                                    <div>
+                                        <div class="fw-bold small">Valid Passport (Data Page)</div>
+                                        <div class="text-muted" style="font-size:0.75rem;">Colour scan, all 4 corners visible</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="file" class="d-none" id="file_passport" onchange="markUploaded('doc_passport','lbl_passport')">
+                                    <span id="lbl_passport" class="badge bg-secondary rounded-pill">Not Uploaded</span>
+                                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="document.getElementById('file_passport').click()">
+                                        <i class="bi bi-upload me-1"></i> Upload
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="doc-checklist-item" id="doc_photo">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="doc-icon bg-info bg-opacity-10 text-info"><i class="bi bi-person-bounding-box"></i></div>
+                                    <div>
+                                        <div class="fw-bold small">Recent Passport-Size Photograph</div>
+                                        <div class="text-muted" style="font-size:0.75rem;">White background, within 6 months</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="file" class="d-none" id="file_photo" onchange="markUploaded('doc_photo','lbl_photo')">
+                                    <span id="lbl_photo" class="badge bg-secondary rounded-pill">Not Uploaded</span>
+                                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="document.getElementById('file_photo').click()">
+                                        <i class="bi bi-upload me-1"></i> Upload
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Financial Documents -->
+                            <div class="small fw-black text-uppercase text-muted mb-2 mt-3" style="letter-spacing:1px;">Financial</div>
+                            <div class="doc-checklist-item" id="doc_bank">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="doc-icon bg-success bg-opacity-10 text-success"><i class="bi bi-bank"></i></div>
+                                    <div>
+                                        <div class="fw-bold small">Bank Statements (3 months)</div>
+                                        <div class="text-muted" style="font-size:0.75rem;">Official bank-letterhead format preferred</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="file" class="d-none" id="file_bank" onchange="markUploaded('doc_bank','lbl_bank')">
+                                    <span id="lbl_bank" class="badge bg-secondary rounded-pill">Not Uploaded</span>
+                                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="document.getElementById('file_bank').click()">
+                                        <i class="bi bi-upload me-1"></i> Upload
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="doc-checklist-item" id="doc_itr">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="doc-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-receipt"></i></div>
+                                    <div>
+                                        <div class="fw-bold small">Income Tax Returns / ITR (2 years)</div>
+                                        <div class="text-muted" style="font-size:0.75rem;">Signed & attested by chartered accountant</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="file" class="d-none" id="file_itr" onchange="markUploaded('doc_itr','lbl_itr')">
+                                    <span id="lbl_itr" class="badge bg-secondary rounded-pill">Not Uploaded</span>
+                                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="document.getElementById('file_itr').click()">
+                                        <i class="bi bi-upload me-1"></i> Upload
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Professional / Academic -->
+                            <div class="small fw-black text-uppercase text-muted mb-2 mt-3" style="letter-spacing:1px;">Professional & Academic</div>
+                            <div class="doc-checklist-item" id="doc_edu">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="doc-icon bg-purple bg-opacity-10 text-primary" style="background:rgba(124,58,237,0.08);color:#7c3aed !important;"><i class="bi bi-mortarboard"></i></div>
+                                    <div>
+                                        <div class="fw-bold small">Educational Certificates & Transcripts</div>
+                                        <div class="text-muted" style="font-size:0.75rem;">All degrees, diplomas and mark sheets</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="file" class="d-none" id="file_edu" onchange="markUploaded('doc_edu','lbl_edu')">
+                                    <span id="lbl_edu" class="badge bg-secondary rounded-pill">Not Uploaded</span>
+                                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="document.getElementById('file_edu').click()">
+                                        <i class="bi bi-upload me-1"></i> Upload
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="doc-checklist-item" id="doc_employment">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="doc-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-briefcase"></i></div>
+                                    <div>
+                                        <div class="fw-bold small">Employment Letters & Pay Slips</div>
+                                        <div class="text-muted" style="font-size:0.75rem;">Current employer on company letterhead</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="file" class="d-none" id="file_employment" onchange="markUploaded('doc_employment','lbl_employment')">
+                                    <span id="lbl_employment" class="badge bg-secondary rounded-pill">Not Uploaded</span>
+                                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="document.getElementById('file_employment').click()">
+                                        <i class="bi bi-upload me-1"></i> Upload
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Legal -->
+                            <div class="small fw-black text-uppercase text-muted mb-2 mt-3" style="letter-spacing:1px;">Legal</div>
+                            <div class="doc-checklist-item" id="doc_pcc">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="doc-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-shield-check"></i></div>
+                                    <div>
+                                        <div class="fw-bold small">Police Clearance Certificate (PCC)</div>
+                                        <div class="text-muted" style="font-size:0.75rem;">From country of residence, within 6 months</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="file" class="d-none" id="file_pcc" onchange="markUploaded('doc_pcc','lbl_pcc')">
+                                    <span id="lbl_pcc" class="badge bg-secondary rounded-pill">Not Uploaded</span>
+                                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="document.getElementById('file_pcc').click()">
+                                        <i class="bi bi-upload me-1"></i> Upload
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="doc-checklist-item" id="doc_medical">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="doc-icon bg-success bg-opacity-10 text-success"><i class="bi bi-heart-pulse"></i></div>
+                                    <div>
+                                        <div class="fw-bold small">Medical / Health Examination Report</div>
+                                        <div class="text-muted" style="font-size:0.75rem;">From approved IRCC / Home Office panel physician</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="file" class="d-none" id="file_medical" onchange="markUploaded('doc_medical','lbl_medical')">
+                                    <span id="lbl_medical" class="badge bg-secondary rounded-pill">Not Uploaded</span>
+                                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="document.getElementById('file_medical').click()">
+                                        <i class="bi bi-upload me-1"></i> Upload
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="uploadProgress" class="mt-3">
+                            <div class="d-flex justify-content-between small text-muted mb-1">
+                                <span>Upload Progress</span>
+                                <span id="uploadCount">0 / 7 documents</span>
+                            </div>
+                            <div class="progress" style="height: 8px; border-radius: 100px;">
+                                <div id="uploadBar" class="progress-bar bg-primary" style="width: 0%; border-radius: 100px; transition: width 0.5s;"></div>
+                            </div>
+                        </div>
+
+                        <div class="portal-nav">
+                            <button type="button" class="btn-back btn" onclick="goStep(3)">
+                                <i class="bi bi-arrow-left me-1"></i> Back
+                            </button>
+                            <button type="button" class="btn-next btn" onclick="goStep(5)">
+                                Continue to Fees <i class="bi bi-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ══════════════ STEP 5: FEES ══════════════ -->
+                    <div id="step5" class="step-panel">
+                        <div class="step-title">Step 5: Processing Fees & Payment</div>
+                        <div class="step-sub">Review the full fee breakdown. Payment is required before your application is submitted to the authority.</div>
+
+                        <div class="border rounded-4 overflow-hidden mb-4">
+                            <div class="p-3 bg-light border-bottom">
+                                <div class="fw-bold small text-uppercase text-muted" style="letter-spacing:1px;">Fee Breakdown</div>
+                            </div>
+                            <div class="fee-row">
+                                <div>
+                                    <div class="fw-bold">Government Application Fee</div>
+                                    <div class="small text-muted">Payable directly to the immigration authority</div>
+                                </div>
+                                <div class="fw-black text-dark">$<span id="govFee">850</span></div>
+                            </div>
+                            <div class="fee-row">
+                                <div>
+                                    <div class="fw-bold">ImmigrationPro Service Fee</div>
+                                    <div class="small text-muted">Case management, AI audit, document review</div>
+                                </div>
+                                <div class="fw-black text-dark">$250</div>
+                            </div>
+                            <div class="fee-row">
+                                <div>
+                                    <div class="fw-bold">Biometric Enrollment (VFS)</div>
+                                    <div class="small text-muted">Fingerprints & photograph at VFS center</div>
+                                </div>
+                                <div class="fw-black text-dark">$<span id="vfsFee">85</span></div>
+                            </div>
+                            <div class="fee-row">
+                                <div>
+                                    <div class="fw-bold">Medical Examination (if required)</div>
+                                    <div class="small text-muted">Panel physician — charged separately</div>
+                                </div>
+                                <div class="fw-black text-muted">~$200</div>
+                            </div>
+                            <div class="fee-row fee-total p-3">
+                                <div>
+                                    <div class="fw-black text-white">Total Due Now</div>
+                                    <div class="small text-white opacity-75">Government + Service + VFS fee</div>
+                                </div>
+                                <div class="fw-black text-white fs-4">$<span id="totalFee">1,185</span></div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Payment Method</label>
+                                <select class="form-select" id="paymentMethod">
+                                    <option>Credit / Debit Card</option>
+                                    <option>Net Banking</option>
+                                    <option>UPI / QR Code</option>
+                                    <option>Wire Transfer</option>
+                                    <option>Pay Later (In-Person at VFS)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Currency</label>
+                                <select class="form-select" id="currency" onchange="updateCurrency()">
+                                    <option value="USD">USD ($)</option>
+                                    <option value="INR">INR (₹)</option>
+                                    <option value="GBP">GBP (£)</option>
+                                    <option value="AUD">AUD (A$)</option>
+                                    <option value="CAD">CAD (C$)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-3 border border-success bg-success bg-opacity-5 small">
+                            <i class="bi bi-shield-lock-fill text-success me-2"></i>
+                            All transactions are encrypted with TLS 1.3 + HMAC-SHA256. Your card data is never stored.
+                        </div>
+
+                        <div class="portal-nav">
+                            <button type="button" class="btn-back btn" onclick="goStep(4)">
+                                <i class="bi bi-arrow-left me-1"></i> Back
+                            </button>
+                            <a href="payment.html" class="btn-next btn text-decoration-none text-white">
+                                <i class="bi bi-credit-card me-2"></i> Proceed to Payment Gateway
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- ══════════════ STEP 6: VFS / BIOMETRICS ══════════════ -->
+                    <div id="step6" class="step-panel">
+                        <div class="step-title">Step 6: VFS Logistics & Biometric Appointment</div>
+                        <div class="step-sub">Select your preferred VFS center and schedule your biometric enrollment appointment.</div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Preferred VFS Center</label>
+                                <select class="form-select" id="vfsCenter">
+                                    <optgroup label="India">
+                                        <option>VFS New Delhi (Main Hub)</option>
+                                        <option>VFS Mumbai (Nariman Point)</option>
+                                        <option>VFS Bangalore (MG Road)</option>
+                                        <option>VFS Chennai (Anna Salai)</option>
+                                        <option>VFS Kolkata (Park Street)</option>
+                                        <option>VFS Hyderabad (Banjara Hills)</option>
+                                        <option>VFS Pune (FC Road)</option>
+                                        <option>VFS Ahmedabad (CG Road)</option>
+                                    </optgroup>
+                                    <optgroup label="International">
+                                        <option>VFS Dubai (Business Bay)</option>
+                                        <option>VFS London (Paddington)</option>
+                                        <option>VFS New York (Midtown)</option>
+                                        <option>VFS Singapore (Raffles Place)</option>
+                                        <option>VFS Toronto (Downtown)</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Preferred Appointment Date</label>
+                                <input type="date" class="form-control" id="appointmentDate">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Preferred Time Slot</label>
+                                <select class="form-select" id="appointmentTime">
+                                    <option>09:00 AM – 09:30 AM</option>
+                                    <option>09:30 AM – 10:00 AM</option>
+                                    <option>10:00 AM – 10:30 AM</option>
+                                    <option>10:30 AM – 11:00 AM</option>
+                                    <option>11:00 AM – 11:30 AM</option>
+                                    <option>11:30 AM – 12:00 PM</option>
+                                    <option>02:00 PM – 02:30 PM</option>
+                                    <option>02:30 PM – 03:00 PM</option>
+                                    <option>03:00 PM – 03:30 PM</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Biometric Type</label>
+                                <select class="form-select" id="biometricType">
+                                    <option>First-time enrollment (10 fingers + photo)</option>
+                                    <option>Renewal (fingerprints only)</option>
+                                    <option>Children under 14 (photo only)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Government Seal Section -->
+                        <div class="mt-4 p-4 rounded-4 text-center border" style="background: rgba(99,102,241,0.04); border: 2px dashed rgba(99,102,241,0.25) !important;">
+                            <i class="bi bi-patch-check-fill display-5 text-primary opacity-50 d-block mb-2"></i>
+                            <div class="fw-bold">Government Representative Seal</div>
+                            <p class="small text-muted mb-0 mt-1">Upon dispatch, a digital HMAC-SHA256 seal will be applied to your submission file for cross-border authority verification.</p>
+                        </div>
+
+                        <div class="portal-nav">
+                            <button type="button" class="btn-back btn" onclick="goStep(5)">
+                                <i class="bi bi-arrow-left me-1"></i> Back
+                            </button>
+                            <button type="button" class="btn-next btn" onclick="buildReviewAndGoStep7()">
+                                Final Review <i class="bi bi-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ══════════════ STEP 7: FINAL REVIEW & SUBMIT ══════════════ -->
+                    <div id="step7" class="step-panel">
+                        <div class="step-title">Step 7: Final Review & Dispatch</div>
+                        <div class="step-sub">Review your complete application before submitting to the immigration authority.</div>
+
+                        <!-- Auto-populated review summary -->
+                        <div id="reviewSummary" class="mb-4"></div>
+
+                        <!-- Digital Signature -->
+                        <div class="mb-4">
+                            <label class="form-label text-uppercase fw-black small opacity-60">Legal Digital Signature</label>
+                            <div id="signaturePad" class="position-relative">
+                                <div class="position-absolute top-50 start-50 translate-middle text-muted opacity-25 text-center" id="sigPlaceholder" style="pointer-events:none;">
+                                    <i class="bi bi-pencil-fill fs-3 d-block mb-1"></i>
+                                    Sign here to attest
+                                </div>
+                                <canvas id="sigCanvas"></canvas>
+                            </div>
+                            <button type="button" class="btn btn-link btn-sm text-muted p-0 mt-1" onclick="clearSignature()">
+                                <i class="bi bi-eraser me-1"></i> Clear Signature
+                            </button>
+                        </div>
+
+                        <!-- Consent -->
+                        <div class="form-check mb-4 p-3 border rounded-3 bg-light">
+                            <input class="form-check-input" type="checkbox" id="consent" required>
+                            <label class="form-check-label small text-muted" for="consent">
+                                I hereby authorize <b>ImmigrationPro</b> to act as my authorised representative for this immigration application. I certify that all information submitted is true, accurate, and complete to the best of my knowledge, and I understand that providing false information may lead to refusal or ban.
+                            </label>
+                        </div>
+
+                        <div class="portal-nav">
+                            <button type="button" class="btn-back btn" onclick="goStep(6)">
+                                <i class="bi bi-arrow-left me-1"></i> Back
+                            </button>
+                            <button type="submit" class="btn btn-premium px-5 py-3 shadow-lg">
+                                <i class="bi bi-send-check-fill me-2"></i> DISPATCH APPLICATION
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+
+                <!-- Result Banner -->
+                <div id="portalResult" class="mt-4 alert d-none p-4 rounded-4 border"></div>
+
+            </div><!-- end glass-card -->
+        </div>
+
+        <footer class="text-center py-4 border-top bg-white bg-opacity-50 mt-5">
+            <div class="container text-muted small">© 2026 ImmigrationPro. All Rights Reserved.</div>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <script src="js/portal.js"></script>
+
+    <script>
+        fetch("navbar.html?v=" + new Date().getTime())
+            .then(r => r.text())
+            .then(html => {
+                document.getElementById("navbar").innerHTML = html;
+                setupNavbarUI();
+            });
+    </script>
+    <script src="js/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Appointments | ImmigrationPro</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Manage biometric, interview, and medical appointments for immigration cases." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .appt-card {
+      border-radius: 20px;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
+      padding: 1.5rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .appt-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -15px rgba(0,0,0,0.15); }
+    .appt-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+    .appt-card.type-Consultation::before { background: linear-gradient(90deg, #0dcaf0, #0aa2c0); }
+    .appt-card.type-Biometric::before { background: linear-gradient(90deg, #4f46e5, #6366f1); }
+    .appt-card.type-Interview::before { background: linear-gradient(90deg, #10b981, #14b8a6); }
+    .appt-card.type-Medical::before { background: linear-gradient(90deg, #f97316, #f59e0b); }
+    .appt-type-badge {
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+    .status-indicator .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .status-Pending .dot { background: #0dcaf0; }
+    .status-Scheduled .dot { background: #4f46e5; }
+    .status-Completed .dot { background: #10b981; }
+    .status-Cancelled .dot { background: #ef4444; }
+    .status-Rescheduled .dot { background: #f59e0b; }
+    .create-form-card {
+      border-radius: 24px;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
+      padding: 2rem;
+    }
+    .filter-pill {
+      padding: 8px 20px;
+      border-radius: 20px;
+      border: 2px solid var(--border);
+      background: transparent;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .filter-pill:hover, .filter-pill.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+
+<body>
+  <div id="navbar"></div>
+
+  <main class="main-content-shifted">
+    <div class="container py-5 mt-4">
+      <!-- Page Header -->
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-5 fade-up">
+        <div>
+          <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-bold mb-2 shadow-sm">
+            <i class="bi bi-calendar2-check me-1"></i> Scheduling
+          </span>
+          <h1 class="display-5 fw-bold text-gradient mb-1">Appointments</h1>
+          <p class="text-muted mb-0">Manage consultation, biometric, interview, and medical appointments</p>
+        </div>
+        <button class="btn btn-premium px-4 py-3 mt-3 mt-md-0" data-bs-toggle="modal" data-bs-target="#createApptModal">
+          <i class="bi bi-plus-circle me-2"></i>New Appointment
+        </button>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="d-flex flex-wrap gap-2 mb-4 fade-up" style="animation-delay: 0.1s;" id="filterRow">
+        <button class="filter-pill active" onclick="filterAppts('all', this)">All</button>
+        <button class="filter-pill" onclick="filterAppts('Pending', this)">Pending</button>
+        <button class="filter-pill" onclick="filterAppts('Scheduled', this)">Scheduled</button>
+        <button class="filter-pill" onclick="filterAppts('Completed', this)">Completed</button>
+        <button class="filter-pill" onclick="filterAppts('Cancelled', this)">Cancelled</button>
+        <button class="filter-pill" onclick="filterAppts('Rescheduled', this)">Rescheduled</button>
+      </div>
+
+      <!-- Appointments Grid -->
+      <div class="row g-4" id="appointmentsGrid">
+        <div class="col-12 text-center py-5" id="emptyState">
+          <i class="bi bi-calendar-x fs-1 text-muted"></i>
+          <h5 class="text-muted mt-3">No appointments found</h5>
+          <p class="text-muted">Create your first appointment to get started.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="text-center py-4 border-top bg-white bg-opacity-50 mt-5">
+      <div class="container text-muted small">© 2026 ImmigrationPro. All Rights Reserved.</div>
+    </footer>
+  </main>
+
+  <!-- Create Appointment Modal -->
+  <div class="modal fade" id="createApptModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content" style="border-radius: 24px; border: none;">
+        <div class="modal-header border-0 pb-0 px-4 pt-4">
+          <h4 class="modal-title fw-bold"><i class="bi bi-calendar-plus text-primary me-2"></i>Schedule Appointment</h4>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body px-4 py-4">
+          <form id="apptForm" onsubmit="createAppointment(event)">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Client Email <span class="text-danger">*</span></label>
+                <input type="email" class="form-control py-3" id="apptClientEmail" required placeholder="client@example.com">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Appointment Type <span class="text-danger">*</span></label>
+                <select class="form-select py-3" id="apptType" required>
+                  <option value="Consultation">Consultation</option>
+                  <option value="Biometric">Biometric</option>
+                  <option value="Interview">Interview</option>
+                  <option value="Medical">Medical Examination</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Date <span class="text-danger">*</span></label>
+                <input type="date" class="form-control py-3" id="apptDate" required onchange="fetchAvailableSlots()">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Location <span class="text-danger">*</span></label>
+                <input type="text" class="form-control py-3" id="apptLocation" required placeholder="e.g. VFS Office, Delhi" list="locationList">
+                <datalist id="locationList"></datalist>
+              </div>
+              <div class="col-12" id="slotSelectionArea" style="display: none;">
+                <label class="form-label fw-bold">Available Time Slots <span class="text-danger">*</span></label>
+                <div id="slotGrid" class="d-flex flex-wrap gap-2"></div>
+                <!-- Hidden input to store chosen time -->
+                <input type="hidden" id="apptTime" required>
+              </div>
+              <div class="col-12 mt-3">
+                <label class="form-label">Notes</label>
+                <textarea class="form-control" id="apptNotes" rows="3" placeholder="Brief reason for consultation or additional instructions..."></textarea>
+              </div>
+            </div>
+            <div class="d-flex justify-content-end gap-2 mt-4">
+              <button type="button" class="btn btn-outline-premium px-4 py-2" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-premium px-5 py-2" id="apptSubmitBtn">
+                <i class="bi bi-check-lg me-1"></i>Request Booking
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/locations.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/appointments.js"></script>
+  <script>
+    // ✅ Initialize Suggestions
+    document.addEventListener('DOMContentLoaded', () => {
+      const locList = document.getElementById('locationList');
+      if (typeof APPOINTMENT_LOCATIONS !== 'undefined' && locList) {
+        APPOINTMENT_LOCATIONS.forEach(l => {
+          let opt = document.createElement('option');
+          opt.value = l;
+          locList.appendChild(opt);
+        });
+      }
+    });
+
+    fetch("navbar.html?v=" + new Date().getTime())
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById("navbar").innerHTML = html;
+        setupNavbarUI();
+      });
+  </script>
+</body>
+</html>

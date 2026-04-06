@@ -1,0 +1,2 @@
+id	age	education	experience	ielts_score	user_id
+1	30	Bachelors	5	7.5	NULL

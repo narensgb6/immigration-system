@@ -1,0 +1,23 @@
+Tables_in_immigration_db
+client
+document
+eligibility
+user
+users
+visa_case
+visa_status_history
+id	changed_at	stage	visa_case_id
+1	2026-02-01 11:04:58.825992	Applied	3
+2	2026-02-01 11:05:30.243727	Documents Verified	3
+3	2026-02-01 12:27:11.727748	Applied	3
+4	2026-02-01 12:27:37.163691	Approved	3
+5	2026-02-01 17:22:44.482488	Applied	4
+6	2026-02-01 19:35:34.194536	Applied	3
+7	2026-02-01 22:32:41.881153	Approved	1
+8	2026-02-01 22:33:08.130364	Approved	2
+9	2026-02-01 22:44:56.263199	Rejected	3
+10	2026-02-05 10:59:42.929053	Rejected	1
+11	2026-02-05 13:31:14.565052	Rejected	2
+12	2026-02-05 15:23:40.545019	Applied	5
+13	2026-02-05 15:25:43.274772	Approved	2
+14	2026-03-11 17:58:25.274242	Applied	6

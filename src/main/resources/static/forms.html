@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Government Hub | ImmigrationPro Official</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+<div id="navbar"></div>
+
+<main class="main-content-shifted">
+    <div class="container py-5 mt-4">
+        <!-- Hub Header -->
+        <div class="glass-card bg-white p-5 mb-5 fade-up">
+            <div class="row align-items-center">
+                <div class="col-md-7">
+                    <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-2 rounded-pill fw-bold mb-3">Official Government Access</span>
+                    <h1 class="fw-bold mb-2">Immigration Forms Library</h1>
+                    <p class="text-muted mb-0">Unified access to primary application forms for Canada, UK, USA, and Australian programs. Replicated environment for flawless preparation.</p>
+                </div>
+                <div class="col-md-5 text-md-end mt-4 mt-md-0">
+                    <div class="d-inline-block text-start p-3 bg-light rounded-4 border">
+                        <small class="text-muted d-block">Digital Security Seal</small>
+                        <span class="fw-bold text-indigo-500"><i class="bi bi-patch-check-fill me-1"></i> VERIFIED AUTHORITY</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 fade-up" style="animation-delay: 0.1s;">
+            <!-- Form Item -->
+            <div class="col-md-6">
+                <div class="glass-card p-4 transition-all hover-scale">
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="badge bg-light text-dark border">IMM-0008</span>
+                        <span class="text-danger fw-bold">Canada</span>
+                    </div>
+                    <h5 class="fw-bold mb-2">Generic Application Form</h5>
+                    <p class="small text-muted mb-4">Core submission requirement for all Economic and Family class permanent residency pathways.</p>
+                    <button class="btn btn-premium w-100 py-2" onclick="openGovForm('IMM-0008')">Initiate Form</button>
+                </div>
+            </div>
+
+            <!-- Form Item -->
+            <div class="col-md-6">
+                <div class="glass-card p-4 transition-all hover-scale">
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="badge bg-light text-dark border">UK-T2</span>
+                        <span class="text-indigo-500 fw-bold">United Kingdom</span>
+                    </div>
+                    <h5 class="fw-bold mb-2">Skilled Worker (Tier 2)</h5>
+                    <p class="small text-muted mb-4">Official template for sponsorship-based employer visas within the UK jurisdictional framework.</p>
+                    <button class="btn btn-premium w-100 py-2" onclick="openGovForm('UK-T2')">Initiate Form</button>
+                </div>
+            </div>
+
+            <!-- Form Item -->
+            <div class="col-md-6">
+                <div class="glass-card p-4 transition-all hover-scale">
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="badge bg-light text-dark border">DS-160</span>
+                        <span class="text-primary fw-bold">USA</span>
+                    </div>
+                    <h5 class="fw-bold mb-2">Non-Immigrant Entry</h5>
+                    <p class="small text-muted mb-4">Mandatory digital form for travel, business, and study authorization into the United States.</p>
+                    <button class="btn btn-premium w-100 py-2" onclick="openGovForm('DS-160')">Initiate Form</button>
+                </div>
+            </div>
+
+            <!-- Form Item -->
+            <div class="col-md-6">
+                <div class="glass-card p-4 transition-all hover-scale">
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="badge bg-light text-dark border">Subclass 189</span>
+                        <span class="text-warning fw-bold">Australia</span>
+                    </div>
+                    <h5 class="fw-bold mb-2">Skilled Independent Visa</h5>
+                    <p class="small text-muted mb-4">Points-tested stream for high-demand professional labor in Australian territories.</p>
+                    <button class="btn btn-premium w-100 py-2" onclick="openGovForm('AU-189')">Initiate Form</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-4 border-top bg-white bg-opacity-50 mt-5">
+        <div class="container text-muted small">© 2026 ImmigrationPro. All Rights Reserved.</div>
+    </footer>
+</main>
+
+<!-- Form Container Modal -->
+<div id="govFormModal" class="d-none" style="position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); z-index: 10001; padding-top: 50px;">
+    <div class="container" style="max-height: 90vh; overflow-y: auto;">
+        <div class="glass-card bg-white p-5 border-0 shadow-lg">
+            <div class="d-flex justify-content-between align-items-center mb-5 pb-3 border-bottom">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-file-earmark-ruled fs-2 text-primary me-3"></i>
+                    <div>
+                        <h3 class="fw-bold mb-0" id="modalFormTitle">Official Form Simulation</h3>
+                        <small id="modalFormRef" class="text-muted"></small>
+                    </div>
+                </div>
+                <button class="btn-close" onclick="closeGovForm()"></button>
+            </div>
+            
+            <div id="govFormContent">
+                <!-- Form Fields Injected by JS -->
+            </div>
+
+            <div class="mt-5 pt-4 border-top d-flex justify-content-between">
+                <button class="btn btn-light px-4" onclick="closeGovForm()">Abort & Discard</button>
+                <button class="btn btn-premium px-5 py-2" id="submitGovFormBtn">
+                    <i class="bi bi-shield-check me-2"></i> Attest & Validate
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/auth-guard.js"></script>
+<script src="js/forms.js"></script>
+<script src="js/chat.js"></script>
+
+<script>
+  // Load Navbar
+  fetch("navbar.html?v=" + new Date().getTime())
+    .then(r => r.text())
+    .then(html => {
+        document.getElementById("navbar").innerHTML = html;
+        setupNavbarUI();
+    });
+</script>
+
+</body>
+</html>

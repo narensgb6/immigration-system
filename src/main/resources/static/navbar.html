@@ -1,0 +1,101 @@
+<div class="mobile-top-bar d-lg-none">
+  <div class="d-flex align-items-center">
+    <i class="bi bi-globe2 text-primary fs-3 me-2"></i>
+    <span class="fw-bold">ImmigrationPro</span>
+  </div>
+  <button class="btn btn-light border-0" type="button" onclick="document.querySelector('.sidebar-nav').classList.toggle('show')">
+    <i class="bi bi-list fs-2"></i>
+  </button>
+</div>
+
+<nav id="sidebarNav" class="sidebar-nav">
+  <div class="sidebar-header position-relative">
+    <a class="navbar-brand fw-bold d-flex align-items-center mb-0" href="index.html">
+      <i class="bi bi-globe2 text-primary me-2 fs-3"></i>
+      <span class="fs-4 fw-bold">ImmigrationPro</span>
+    </a>
+    
+    <!-- Sidebar Toggle Desktop -->
+    <div class="sidebar-toggle-trigger d-none d-lg-flex" onclick="toggleSidebar()">
+      <i class="bi bi-chevron-left"></i>
+    </div>
+  </div>
+
+  <div class="sidebar-links">
+    <div class="sidebar-section-title">Core Navigation</div>
+    <a href="index.html" class="nav-sidebar-item"><i class="bi bi-house-door"></i> <span>Home</span></a>
+    <a href="explore-visas.html" class="nav-sidebar-item"><i class="bi bi-globe-americas"></i> <span>Explore Visas</span></a>
+    <a href="dashboard.html" id="dashboardLink" class="nav-sidebar-item"><i class="bi bi-speedometer2"></i> <span>Dashboard</span></a>
+    <a href="admin-policies.html" class="nav-sidebar-item admin-only"><i class="bi bi-globe"></i> <span>Policy Matrix</span></a>
+    <a href="portal.html" class="nav-sidebar-item"><i class="bi bi-terminal"></i> <span>Gov Terminal</span></a>
+
+    <div class="sidebar-section-title">Management</div>
+    <a href="client-portal.html" class="nav-sidebar-item"><i class="bi bi-person-workspace"></i> <span>My Status</span></a>
+    <a href="upload.html" class="nav-sidebar-item"><i class="bi bi-shield-lock"></i> <span>Document Vault</span></a>
+    <a href="appointments.html" class="nav-sidebar-item"><i class="bi bi-calendar-check"></i> <span>Appointments</span></a>
+    <a href="visa-info.html" class="nav-sidebar-item"><i class="bi bi-journal-bookmark"></i> <span>Visa Hub</span></a>
+    <a href="forms.html" class="nav-sidebar-item"><i class="bi bi-file-earmark-text"></i> <span>Forms</span></a>
+
+    <div class="sidebar-section-title">Operations</div>
+    <a href="analytics.html" class="nav-sidebar-item"><i class="bi bi-graph-up"></i> <span>Analytics</span></a>
+    <a href="vfs-tracking.html" class="nav-sidebar-item"><i class="bi bi-compass"></i> <span>Strategic Tracking</span></a>
+    <a href="#" onclick="toggleGlobalSearch()" class="nav-sidebar-item"><i class="bi bi-search"></i> <span>Search Center</span></a>
+
+    <div class="sidebar-section-title">System</div>
+    <div class="d-flex align-items-center px-3 gap-3 mb-3" id="systemSettings">
+        <div class="theme-switch" onclick="togglePlatformTheme()"></div>
+        <div class="dropdown">
+          <a class="bg-light rounded-pill px-3 py-1 border d-flex align-items-center cursor-pointer text-decoration-none" data-bs-toggle="dropdown">
+            <span id="currentLangFlag" class="me-1">🇺🇸</span>
+          </a>
+          <ul class="dropdown-menu shadow border-0" style="min-width: 120px; border-radius: 12px;">
+            <li><a class="dropdown-item py-2" href="#" onclick="changeLanguage('en')">🇺🇸 English</a></li>
+            <li><a class="dropdown-item py-2" href="#" onclick="changeLanguage('es')">🇪🇸 Español</a></li>
+            <li><a class="dropdown-item py-2" href="#" onclick="changeLanguage('fr')">🇫🇷 Français</a></li>
+            <li><a class="dropdown-item py-2" href="#" onclick="changeLanguage('hi')">🇮🇳 हिन्दी</a></li>
+          </ul>
+        </div>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <!-- Guest Section -->
+    <div id="authGuest" class="d-flex flex-column gap-2" style="display: none !important;">
+      <a href="login.html" class="btn btn-outline-premium w-100">Login</a>
+      <a href="register.html" class="btn btn-premium w-100">Register</a>
+    </div>
+
+    <!-- Authenticated Section -->
+    <div id="authUser" class="dropdown" style="display: none !important;">
+      <a class="dropdown-toggle d-flex align-items-center bg-primary bg-opacity-10 py-2 px-3 rounded-pill text-primary text-decoration-none"
+        href="#" role="button" data-bs-toggle="dropdown">
+        <i class="bi bi-person-fill fs-5 me-2"></i>
+        <div class="overflow-hidden labels-container">
+            <div id="navUserEmail" class="small fw-bold text-truncate" style="max-width: 150px;">Executive</div>
+        </div>
+      </a>
+      <ul class="dropdown-menu shadow-lg border-0 mt-2 p-2" style="border-radius: 16px; min-width: 230px;">
+        <li><a class="dropdown-item py-2" href="profile.html"><i class="bi bi-person-gear me-2"></i> Settings</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item py-2 text-danger" href="#" onclick="handleLogout()"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Global Search Modal -->
+<div id="searchOverlay" class="d-none"
+  style="position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); z-index: 9999;">
+  <div id="searchPalette" class="glass-card bg-white p-2">
+    <div class="input-group">
+      <span class="input-group-text bg-transparent border-0"><i class="bi bi-search fs-4 text-muted"></i></span>
+      <input type="text" class="form-control border-0 py-3 shadow-none"
+        placeholder="Search modules..." id="globalSearchInput">
+    </div>
+    <div id="searchResults" class="p-2 border-top mt-2 d-none">
+      <div class="list-group list-group-flush" id="searchList">
+        <!-- Results -->
+      </div>
+    </div>
+  </div>
+</div>
