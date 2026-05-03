@@ -56,7 +56,7 @@ The **Immigration Management System** is a full-stack web application developed 
 git clone https://github.com/narensgb6/immigration-system.git
 cd immigration-system
 
-###2. Configure database
+2️⃣ Configure Database
 
 Update application.properties:
 
