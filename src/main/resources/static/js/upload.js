@@ -16,7 +16,53 @@ function initManualMode() {
     // Pre-fill if CLIENT
     if (loggedInUser.role === "CLIENT") {
         clientIdInput.value = loggedInUser.email;
+        loadClientDocuments(loggedInUser.email);
     }
+
+    // Load docs when admin types an email
+    clientIdInput.addEventListener("blur", () => {
+        if (clientIdInput.value.trim()) {
+            loadClientDocuments(clientIdInput.value.trim());
+        }
+    });
+}
+
+function loadClientDocuments(email) {
+    const preview = document.getElementById("clientVaultPreview");
+    const body = document.getElementById("clientVaultBody");
+    const nameLabel = document.getElementById("displayClientName");
+    const emailLabel = document.getElementById("displayClientEmail");
+    const activeInfo = document.getElementById("activeClientInfo");
+    
+    if (!preview || !body) return;
+
+    fetch(`${API_BASE}/api/documents/my?email=${encodeURIComponent(email)}`)
+        .then(res => {
+            if(!res.ok) throw new Error("Not found");
+            return res.json();
+        })
+        .then(docs => {
+            activeInfo.classList.remove("d-none");
+            nameLabel.textContent = email.split('@')[0];
+            emailLabel.textContent = email;
+
+            if (docs.length === 0) {
+                body.innerHTML = '<tr><td colspan="3" class="text-center text-muted small py-3">No documents in vault.</td></tr>';
+            } else {
+                body.innerHTML = docs.map(d => `
+                    <tr>
+                        <td><span class="badge bg-secondary">${d.documentType}</span></td>
+                        <td class="small fw-bold">${d.fileName}</td>
+                        <td class="small text-muted">${new Date(d.uploadTimestamp).toLocaleDateString()}</td>
+                    </tr>
+                `).join('');
+            }
+            preview.classList.remove("d-none");
+        })
+        .catch(err => {
+            activeInfo.classList.add("d-none");
+            preview.classList.add("d-none");
+        });
 }
 
 document.getElementById("uploadForm").addEventListener("submit", async (e) => {

@@ -58,6 +58,19 @@
                                         <div class="smaller text-primary" id="displayClientEmail"></div>
                                     </div>
                                 </div>
+                                <div id="clientVaultPreview" class="d-none mt-3 p-3 bg-white border rounded-4 shadow-sm">
+                                    <div class="fw-bold small mb-2"><i class="bi bi-folder-check text-success me-1"></i> Client Vault Documents</div>
+                                    <div class="table-responsive">
+                                        <table class="table table-sm table-striped">
+                                            <thead>
+                                                <tr><th>Type</th><th>Name</th><th>Date</th></tr>
+                                            </thead>
+                                            <tbody id="clientVaultBody">
+                                                <!-- Fetched docs will go here -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label fw-bold">Classification</label>

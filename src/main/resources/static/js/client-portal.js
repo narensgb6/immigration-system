@@ -296,18 +296,17 @@ function autoScheduleVfs(id) {
     })
     .catch(err => console.error(err));
 }
-async function fetchMyDocuments() {
+async function fetchMyDocuments(overrideEmail) {
     const tbody = document.getElementById("myDocumentsBody");
     if (!tbody) return;
 
     const userJson = localStorage.getItem("loggedInUser");
-    if (!userJson) {
-        tbody.innerHTML = '<tr><td colspan="3" class="text-center py-4 text-warning">Session expired. Please login.</td></tr>';
+    if (!userJson && !overrideEmail) {
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center py-4 text-warning">Session expired. Please login.</td></tr>';
         return;
     }
 
-    const user = JSON.parse(userJson);
-    const email = user.email;
+    const email = overrideEmail || JSON.parse(userJson).email;
 
     try {
         const res = await fetch(`${API_BASE}/api/documents/my?email=${encodeURIComponent(email)}`);
