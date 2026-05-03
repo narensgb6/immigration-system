@@ -55,3 +55,11 @@ The **Immigration Management System** is a full-stack web application developed 
 ```bash
 git clone https://github.com/narensgb6/immigration-system.git
 cd immigration-system
+
+###2. Configure database
+
+Update application.properties:
+
+spring.datasource.url=jdbc:mysql://localhost:3306/immigration_db
+spring.datasource.username=root
+spring.datasource.password=your_password
