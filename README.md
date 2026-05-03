@@ -63,3 +63,9 @@ Update application.properties:
 spring.datasource.url=jdbc:mysql://localhost:3306/immigration_db
 spring.datasource.username=root
 spring.datasource.password=your_password
+
+3️⃣ Run the Application
+mvn spring-boot:run
+
+4️⃣ Open in Browser
+http://localhost:8080
