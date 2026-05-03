@@ -1,66 +1,57 @@
-<<<<<<< HEAD
-# Immigration Management System
-
-A comprehensive, full-stack application for managing immigration processes, built with Spring Boot and a modern premium frontend.
-
-### 🌟 Premium Features
-- **📊 Interactive Case Journey**: A 5-step visualized timeline (Application → Adjudication) with clear "Actioned by" transparency.
-- **🛡️ Secure Document Vault**: Payment-locked document repository with automated status tracking.
-- **🤖 AI-Powered OCR**: Automated extraction of Passport data (Given Name, Surname, Nationality) using simulated OCR logic.
-- **💳 Strategic Payment Gateway**: Integrated billing system that unlocks processing milestones upon settlement.
-- **📡 VFS Tracking Unit**: Guest-accessible real-time monitoring of visa processing milestones.
-- **💬 Real-time Admin Chat**: Integrated support hub for direct communication between applicants and consultants.
-
-## 🛠️ Technology Stack
-- **Backend**: Java 17, Spring Boot 3.2.2, Spring Data JPA, Spring Security, MySQL.
-- **Frontend**: HTML5, Vanilla CSS (Premium Design), JavaScript.
-- **Integration**: SMTP (Gmail) for emails, Local File System for document uploads.
-
-## 📖 Essential Documentation
-- [🏗️ **Project Structure**](PROJECT_STRUCTURE.md) - Deep dive into folder organization and logic locations.
-- [📝 **Project Report**](docs/Project_Report.md) - Comprehensive analysis of the system and its architecture.
-- [⚙️ **Setup Guide**](docs/setup.md) - Step-by-step instructions to get the project running locally.
-
-## 🚦 Quick Start
-
-1. **Clone the repository.**
-2. **Configure MySQL**: Create a database named `immigration_db`.
-3. **Update `application.properties`**: Set your MySQL and SMTP credentials.
-4. **Build and Run**:
-   ```bash
-   mvn clean install
-   mvn spring-boot:run
-   ```
-5. **Access the App**: `http://localhost:9091`
-
----
-*Built with ❤️ for professional immigration management.*
-=======
 # 🌍 Immigration Management System
 
+![Java](https://img.shields.io/badge/Backend-Java-blue)
+![Spring Boot](https://img.shields.io/badge/Framework-SpringBoot-green)
+![MySQL](https://img.shields.io/badge/Database-MySQL-orange)
+![Status](https://img.shields.io/badge/Project-Completed-brightgreen)
+
+---
+
 ## 📌 Overview
-The Immigration Management System is a full-stack web application designed to automate and streamline immigration processes. It enables users to apply for visas, upload documents, and track application status, while administrators can manage and verify applications efficiently.
+The **Immigration Management System** is a full-stack web application developed to streamline and automate visa and immigration processes. It enables users to submit applications, upload documents, and track application status, while administrators can efficiently manage and verify requests through a centralized system.
+
+---
+
+## 🎯 Key Highlights (For Recruiters)
+- Built using **Spring Boot (REST API architecture)**
+- Implemented **user authentication & role-based access**
+- Designed **responsive UI for better user experience**
+- Integrated **MySQL database for secure data management**
+- Reduced manual processing effort through automation
 
 ---
 
 ## 🚀 Features
-- User Registration & Login Authentication  
-- Online Application Submission  
-- Document Upload & Verification  
-- Application Status Tracking  
-- Admin Dashboard  
-- Secure Database Integration  
+- 👤 User Registration & Login  
+- 📄 Visa/Application Form Submission  
+- 📂 Document Upload System  
+- 🔍 Application Status Tracking  
+- 🛠️ Admin Dashboard  
+- 🔐 Secure Backend with Database Integration  
 
 ---
 
 ## 🧑‍💻 Tech Stack
-- Backend: Java, Spring Boot  
-- Frontend: HTML, CSS, JavaScript  
-- Database: MySQL  
+
+| Layer      | Technology |
+|-----------|-----------|
+| Backend   | Java, Spring Boot |
+| Frontend  | HTML, CSS, JavaScript |
+| Database  | MySQL |
+| Tools     | Git, VS Code / IntelliJ |
 
 ---
 
-## ▶️ How to Run
+## 🏗️ Architecture
+- MVC Architecture using Spring Boot  
+- REST APIs for communication  
+- Database-driven design  
+
+---
+
+## ▶️ How to Run Locally
+
+### 1. Clone the repository
 ```bash
-git clone https://github.com/narensgb6/immigration-management-system.git
->>>>>>> e56f94e56cddbc9f8326ee6c1ce75d7bc7fb9870
+git clone https://github.com/narensgb6/immigration-system.git
+cd immigration-system
